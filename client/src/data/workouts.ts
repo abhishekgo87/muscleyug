@@ -66,5 +66,28 @@ export const WORKOUTS: Record<string, Workout> = {
   ]),
   'home-core': workout('home', 'Stomach and Stamina', 'पेट और स्टैमिना', 30, [
     ['jumping-jack', 3, 40], ['crunch', 3, 15], ['mountain-climber', 3, 30], ['leg-raise', 3, 10], ['plank', 3, 30]
+  ]),
+  // Hybrid: strength plus running
+  'hybrid-full': workout('hybrid', 'Full Body Strength', 'पूरे शरीर की ताकत', 120, [
+    ['back-squat', 3, 6], ['bench-press', 3, 6], ['lat-pulldown', 3, 8], ['shoulder-press', 2, 8], ['plank', 3, 30]
+  ]),
+  'hybrid-legs': workout('hybrid', 'Leg Strength', 'पैरों की ताकत', 120, [
+    ['back-squat', 4, 6], ['romanian-deadlift', 3, 8], ['lunge', 3, 12], ['calf-raise', 3, 15]
+  ]),
+  'hybrid-upper': workout('hybrid', 'Upper Body Strength', 'ऊपरी शरीर की ताकत', 90, [
+    ['bench-press', 4, 6], ['pull-up', 3, 6], ['shoulder-press', 3, 8], ['barbell-row', 3, 8], ['plank', 3, 40]
+  ]),
+  'hybrid-power': workout('hybrid', 'Full Body and Jumps', 'पूरा शरीर और जंप', 90, [
+    ['box-jump', 3, 5], ['jump-squat', 3, 6], ['deadlift', 3, 5], ['kettlebell-swing', 3, 12], ['farmers-carry', 3, 40]
+  ]),
+  'hybrid-easy-run': workout('hybrid', 'Easy Run', 'हल्की दौड़', 0, [['easy-run', 1, 25 * MIN]]),
+  'hybrid-intervals': workout('hybrid', 'Fast Run Intervals', 'तेज़ दौड़, रुक-रुक कर', 90, [
+    ['easy-run', 1, 5 * MIN], ['fast-run', 6, MIN], ['brisk-walk', 1, 5 * MIN]
+  ]),
+  'hybrid-row': workout('hybrid', 'Rowing and SkiErg', 'रोइंग और SkiErg', 60, [
+    ['rowing', 3, 5 * MIN], ['ski-erg', 3, 2 * MIN]
+  ]),
+  'hybrid-circuit': workout('hybrid', 'Race Circuit', 'रेस सर्किट', 60, [
+    ['rowing', 1, 4 * MIN], ['sled-push', 3, 30], ['burpee-broad-jump', 3, 8], ['farmers-carry', 3, 60], ['sandbag-lunge', 3, 12], ['wall-ball', 3, 12]
   ])
 };
