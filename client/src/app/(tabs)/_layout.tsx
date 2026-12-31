@@ -8,16 +8,16 @@ import { useStore } from '@/lib/store';
 import { color, font } from '@/lib/theme';
 import { useTodaysWorkout } from '@/lib/useTodaysWorkout';
 
-const BAR_HEIGHT = 68;
+const BAR_HEIGHT = 62;
 
 const icon = (name: ComponentProps<typeof Ionicons>['name']) =>
   function TabIcon({ color: tint }: { color: any }) {
-    return <Ionicons name={name} color={tint} size={25} />;
+    return <Ionicons name={name} color={tint} size={23} />;
   };
 
 const StartIcon = () => (
   <View style={styles.start}>
-    <Ionicons name="play" size={26} color={color.onAccent} style={styles.play} />
+    <Ionicons name="play" size={24} color={color.onAccent} style={styles.play} />
   </View>
 );
 
@@ -39,7 +39,7 @@ export default function TabsLayout() {
           height: BAR_HEIGHT + insets.bottom,
           paddingTop: 6
         },
-        tabBarLabelStyle: { fontFamily: font.medium, fontSize: 12, lineHeight: 20 },
+        tabBarLabelStyle: { fontFamily: font.medium, fontSize: 11, lineHeight: 18 },
         sceneStyle: { backgroundColor: color.background }
       }}
     >
@@ -63,6 +63,6 @@ export default function TabsLayout() {
 }
 
 const styles = StyleSheet.create({
-  start: { width: 54, height: 54, borderRadius: 27, backgroundColor: color.accent, alignItems: 'center', justifyContent: 'center', marginTop: 14 },
+  start: { width: 50, height: 50, borderRadius: 25, backgroundColor: color.accent, alignItems: 'center', justifyContent: 'center', marginTop: 14 },
   play: { marginLeft: 3 }
 });
