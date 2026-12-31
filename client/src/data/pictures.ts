@@ -1,0 +1,6 @@
+import { ImageSourcePropType } from 'react-native';
+
+/** Our own renders: the start and the end of each movement, or one picture for a hold. */
+export const PICTURES: Record<string, readonly ImageSourcePropType[]> = {
+  'goblet-squat': [require('../../assets/exercises/goblet-squat-1.webp'), require('../../assets/exercises/goblet-squat-2.webp')]
+};
