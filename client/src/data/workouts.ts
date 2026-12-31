@@ -161,7 +161,7 @@ export const PLANS: Record<Goal, Record<number, Week>> = {
   home: {
     3: week('home-legs', 'home-upper', 'home-core'),
     4: week('home-legs', 'home-upper', 'home-core', 'home-legs'),
-    5: week('home-legs', 'home-upper', 'home-core', 'home-legs', 'home-upper'),
+    5: week('home-chest', 'home-back', 'home-thighs', 'home-shoulders-arms', 'home-abs'),
     6: week('home-legs', 'home-upper', 'home-core', 'home-legs', 'home-upper', 'home-core')
   },
   // Jumps need about 48 hours between them, so hybrid-power is never the day before Saturday.
