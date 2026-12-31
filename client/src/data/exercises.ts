@@ -63,5 +63,13 @@ export const EXERCISES: Record<string, Exercise> = {
   'dead-bug': body('Dead Bug', 'On your back, arms and knees up. Slowly lower the opposite arm and leg, then switch.', 'पीठ के बल लेटें, हाथ और घुटने ऊपर। दायां हाथ और बायां पैर धीरे नीचे लाएं, फिर बदलें।'),
   'mountain-climber': timed('Mountain Climber', 'In a push-up position, bring your knees to your chest one by one, fast.', 'पुश-अप की स्थिति में घुटने बारी-बारी तेज़ी से छाती तक लाएं।', 'march'),
   'jumping-jack': timed('Jumping Jacks', 'Jump your feet apart and raise your arms, then return.', 'कूदकर पैर खोलें और हाथ ऊपर करें, फिर वापस आएं।', 'march'),
-  march: timed('Fast March', 'March on the spot, knees high, arms moving. No jumping.', 'एक जगह तेज़ चलें, घुटने ऊपर, हाथ चलाते रहें। कूदना नहीं है।')
+  march: timed('Fast March', 'March on the spot, knees high, arms moving. No jumping.', 'एक जगह तेज़ चलें, घुटने ऊपर, हाथ चलाते रहें। कूदना नहीं है।'),
+  // Hybrid: power
+  'jump-squat': body('Jump Squat', 'Squat, jump up, land softly with bent knees.', 'बैठें, ऊपर कूदें, घुटने मोड़कर हल्के से उतरें।', 'squat-pulse'),
+  'squat-pulse': body('Squat Pulse', 'Stay low in a squat and move up and down a little. No jumping.', 'नीचे बैठी स्थिति में थोड़ा ऊपर-नीचे हों। कूदना नहीं है।', 'chair-squat'),
+  'box-jump': body('Box Jump', 'Jump onto a low, steady box. Step down, do not jump down.', 'कम ऊंचाई के मज़बूत बॉक्स पर कूदें। उतरते समय कदम रखकर उतरें।', 'step-up'),
+  'step-up': body('Step-up', 'Step onto a box or stair and come down. Count both legs together.', 'बॉक्स या सीढ़ी पर चढ़ें और उतरें। दोनों पैर मिलाकर गिनें।'),
+  'kettlebell-swing': lift('Kettlebell Swing', 'Push your hips forward to swing the weight to chest height. Back straight.', 'कूल्हे आगे धकेलकर वज़न छाती तक झुलाएं। पीठ सीधी रखें।', 'glute-bridge'),
+  'burpee-broad-jump': body('Burpee Broad Jump', 'Do a burpee, then jump forward. Land softly.', 'बर्पी करें, फिर आगे कूदें। हल्के से उतरें।', 'step-back-burpee'),
+  'step-back-burpee': body('Step-back Burpee', 'Hands down, step your feet back and in, stand up. No jumping.', 'हाथ नीचे रखें, पैर एक-एक कर पीछे और आगे लाएं, खड़े हों। कूदना नहीं है।')
 };
