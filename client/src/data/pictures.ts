@@ -8,6 +8,7 @@ export const PICTURES: Record<string, readonly ImageSourcePropType[]> = {
   deadlift: [require('../../assets/exercises/deadlift-1.webp'), require('../../assets/exercises/deadlift-2.webp')],
   'romanian-deadlift': [require('../../assets/exercises/romanian-deadlift-1.webp'), require('../../assets/exercises/romanian-deadlift-2.webp')],
   'leg-curl': [require('../../assets/exercises/leg-curl-1.webp'), require('../../assets/exercises/leg-curl-2.webp')],
+  'leg-extension': [require('../../assets/exercises/leg-extension-1.webp')],
   'bench-press': [require('../../assets/exercises/bench-press-1.webp'), require('../../assets/exercises/bench-press-2.webp')],
   'pull-up': [require('../../assets/exercises/pull-up-1.webp'), require('../../assets/exercises/pull-up-2.webp')],
   'push-up': [require('../../assets/exercises/push-up-1.webp'), require('../../assets/exercises/push-up-2.webp')],
