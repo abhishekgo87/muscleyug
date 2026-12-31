@@ -40,7 +40,7 @@ export default function Done() {
   return (
     <Screen>
       <View ref={card} collapsable={false} style={styles.card}>
-        <Icon name={log && WORKOUTS[log.workoutId] ? workoutIcon(WORKOUTS[log.workoutId]!) : 'flame'} size={96} />
+        <Icon name={log && WORKOUTS[log.workoutId] ? workoutIcon(WORKOUTS[log.workoutId]!) : 'flame'} size={80} />
         <Txt kind="muted">{t.wellDone}</Txt>
         <Txt style={styles.name}>{log && WORKOUTS[log.workoutId]?.title[state.language]}</Txt>
         <View style={styles.numbers}>
@@ -67,7 +67,7 @@ export default function Done() {
 
 const styles = StyleSheet.create({
   card: { backgroundColor: color.surface, borderRadius: radius, padding: space.l, gap: space.l },
-  name: { fontFamily: font.bold, fontSize: 32, lineHeight: 50 },
+  name: { fontFamily: font.bold, fontSize: 26, lineHeight: 40 },
   numbers: { flexDirection: 'row', gap: space.l },
-  value: { fontFamily: font.bold, fontSize: 36, lineHeight: 48, color: color.done }
+  value: { fontFamily: font.bold, fontSize: 28, lineHeight: 40, color: color.done }
 });
