@@ -59,8 +59,8 @@ export default function ProfileScreen() {
       {profile && (
         <HeroCard>
           <View style={styles.plan}>
-            <Ring size={112} progress={1} light={0.7}>
-              <Icon name={profile.goal} size={58} />
+            <Ring size={92} progress={1} light={0.7}>
+              <Icon name={profile.goal} size={46} />
             </Ring>
             <View style={styles.grow}>
               <Txt style={styles.planLabel}>{user?.name ?? t.myPlan}</Txt>
@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
   plan: { flexDirection: 'row', alignItems: 'center', gap: space.m },
   grow: { flex: 1 },
   planLabel: { color: color.heroLabel, fontFamily: font.semibold },
-  planName: { fontFamily: font.bold, fontSize: 28, lineHeight: 42 },
+  planName: { fontFamily: font.bold, fontSize: 22, lineHeight: 34 },
   planDays: { color: color.heroText },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s, marginTop: space.s },
   quarter: { flexBasis: '21%', flexGrow: 1, paddingHorizontal: 0 },
