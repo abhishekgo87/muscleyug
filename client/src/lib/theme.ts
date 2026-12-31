@@ -19,7 +19,9 @@ export const color = {
   /** The bright edge of the cards that matter most. */
   edge: '#3A4150',
   /** The round plate behind an icon. */
-  badge: ['#333842', '#15171C'] as const
+  badge: ['#333842', '#15171C'] as const,
+  /** Behind an exercise picture, from top to floor. */
+  picture: ['#303848', '#171A21'] as const
 };
 
 /** One file per weight: Android ignores fontWeight on custom fonts. */
