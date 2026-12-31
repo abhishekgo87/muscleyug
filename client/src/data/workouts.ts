@@ -18,6 +18,8 @@ const workout = (goal: Goal, en: string, hi: string, restSeconds: number, items:
   }))
 });
 
+const bodyPart = (...details: Parameters<typeof workout>): Workout => ({ ...workout(...details), bodyPart: true });
+
 export const WORKOUTS: Record<string, Workout> = {
   // Physique: more exercises, 10-15 reps
   'physique-push': workout('physique', 'Chest, Shoulders, Triceps', 'छाती, कंधे, ट्राइसेप्स', 75, [
