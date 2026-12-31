@@ -22,7 +22,7 @@ export const ExerciseList = ({ workout }: { workout: Workout }) => {
         const amount = unit === 'seconds' ? showTime(reps) : unit === 'steps' ? t.stepCount(reps) : String(reps);
         return (
           <View key={i} style={styles.row}>
-            <IconCircle name={exerciseIcon(id)} size={44} />
+            <IconCircle name={exerciseIcon(id)} size={40} />
             <Txt style={styles.name}>{EXERCISES[id]!.name}</Txt>
             <Txt kind="muted">{item.sets > 1 ? `${item.sets} × ${amount}` : amount}</Txt>
           </View>

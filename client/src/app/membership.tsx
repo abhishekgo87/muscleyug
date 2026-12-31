@@ -74,6 +74,6 @@ export default function MembershipScreen() {
 }
 
 const styles = StyleSheet.create({
-  input: { backgroundColor: color.surface, color: color.text, borderRadius: radius, padding: space.m, fontFamily: font.medium, fontSize: 17, minHeight: 54 },
+  input: { backgroundColor: color.surface, color: color.text, borderRadius: radius, padding: space.m, fontFamily: font.medium, fontSize: 15, minHeight: 48 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s }
 });

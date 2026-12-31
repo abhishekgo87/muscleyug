@@ -4,6 +4,8 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { Intro } from '@/components/Intro';
+import { takeIntroTurn } from '@/lib/intro';
 import { StoreProvider, useStore } from '@/lib/store';
 import { color, font } from '@/lib/theme';
 import { Poppins_400Regular } from '@expo-google-fonts/poppins/400Regular';
@@ -21,7 +23,7 @@ const Screens = () => {
         headerShown: false,
         headerStyle: { backgroundColor: color.background },
         headerTintColor: color.text,
-        headerTitleStyle: { fontFamily: font.semibold, fontSize: 18 },
+        headerTitleStyle: { fontFamily: font.semibold, fontSize: 17 },
         headerShadowVisible: false,
         contentStyle: { backgroundColor: color.background }
       }}
@@ -43,13 +45,23 @@ const Screens = () => {
 export default function RootLayout() {
   const [dataReady, setDataReady] = useState(false);
   const [fontsLoaded, fontError] = useFonts({ Poppins_400Regular, Poppins_500Medium, Poppins_600SemiBold, Poppins_700Bold });
+  // Null until it is known whether today's opening animation is still due.
+  const [intro, setIntro] = useState<boolean | null>(null);
   const onReady = useCallback(() => setDataReady(true), []);
+  const endIntro = useCallback(() => setIntro(false), []);
   // Without the font the phone's own font is used, so an error must not keep the app closed.
   const fontsReady = fontsLoaded || fontError !== null;
 
+  const ready = dataReady && fontsReady;
+
   useEffect(() => {
-    if (dataReady && fontsReady) SplashScreen.hideAsync();
-  }, [dataReady, fontsReady]);
+    takeIntroTurn().then(setIntro);
+  }, []);
+
+  // The animation hides the start screen itself, once its picture is there.
+  useEffect(() => {
+    if (ready && intro === false) SplashScreen.hideAsync();
+  }, [ready, intro]);
 
   return (
     <SafeAreaProvider>
@@ -57,6 +69,7 @@ export default function RootLayout() {
       <StoreProvider onReady={onReady}>
         {fontsReady && <Screens />}
       </StoreProvider>
+      {ready && intro && <Intro onDone={endIntro} />}
     </SafeAreaProvider>
   );
 }
