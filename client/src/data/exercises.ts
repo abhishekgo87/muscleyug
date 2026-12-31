@@ -13,6 +13,7 @@ const make =
 const lift = make('reps', true);
 const body = make('reps', false);
 const timed = make('seconds', false);
+const carry = make('steps', true);
 
 export const EXERCISES: Record<string, Exercise> = {
   // Gym: legs
@@ -74,7 +75,7 @@ export const EXERCISES: Record<string, Exercise> = {
   'step-back-burpee': body('Step-back Burpee', 'Hands down, step your feet back and in, stand up. No jumping.', 'हाथ नीचे रखें, पैर एक-एक कर पीछे और आगे लाएं, खड़े हों। कूदना नहीं है।'),
   // Hybrid: circuit
   'sled-push': timed('Sled Push', 'Lean forward, arms firm, push with short fast steps.', 'आगे झुकें, हाथ मज़बूत, छोटे तेज़ कदमों से धक्का दें।', 'incline-walk'),
-  'farmers-carry': lift("Farmer's Carry", 'Carry a weight in each hand. Walk tall. Count your steps.', 'दोनों हाथों में वज़न लेकर सीधे चलें। कदम गिनें।'),
+  'farmers-carry': carry("Farmer's Carry", 'Carry a weight in each hand. Walk tall. Count your steps.', 'दोनों हाथों में वज़न लेकर सीधे चलें। कदम गिनें।'),
   'sandbag-lunge': lift('Sandbag Lunge', 'Weight on your shoulders. Lunge forward. Count both legs together.', 'कंधों पर वज़न रखकर आगे लंज करें। दोनों पैर मिलाकर गिनें।', 'lunge'),
   'wall-ball': lift('Wall Ball', 'Squat with a ball, stand up and throw it high on the wall.', 'बॉल लेकर बैठें, खड़े होते हुए दीवार पर ऊपर फेंकें।', 'goblet-squat'),
   // Cardio

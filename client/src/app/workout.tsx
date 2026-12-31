@@ -232,7 +232,7 @@ export default function WorkoutScreen() {
           )}
           <Stepper
             key={`reps-${index}-${exerciseId}`}
-            label={isTimed ? t.time : t.reps}
+            label={isTimed ? t.time : exercise.unit === 'steps' ? t.steps : t.reps}
             value={target.reps}
             {...(isTimed && { shown: showTime(target.reps) })}
             step={isTimed ? (target.reps > LONG_TIMER ? 60 : 5) : 1}
