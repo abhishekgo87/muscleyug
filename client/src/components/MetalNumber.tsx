@@ -20,8 +20,8 @@ export const MetalNumber = ({ value, size, centered = false, label }: {
         <Defs>
           <LinearGradient id={id} x1="0" y1="0" x2="0" y2="1">
             <Stop offset="0.15" stopColor="#FFFFFF" />
-            <Stop offset="0.55" stopColor="#DCE7F8" />
-            <Stop offset="1" stopColor="#7F9CC9" />
+            <Stop offset="0.55" stopColor="#E6E9EF" />
+            <Stop offset="1" stopColor="#98A1B0" />
           </LinearGradient>
         </Defs>
         <Text
