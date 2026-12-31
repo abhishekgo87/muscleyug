@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { AREAS } from '../src/data/areas';
+import { AREAS, workoutIcon } from '../src/data/areas';
 import { EXERCISES } from '../src/data/exercises';
 import { PLANS, WORKOUTS } from '../src/data/workouts';
 
@@ -46,6 +46,20 @@ test('workouts use known exercises and plans use workouts of their own type', ()
       const counted = goal === 'hybrid' ? used.filter((id) => !/run|intervals/.test(id)) : used;
       assert.equal(counted.length, Number(days), `${goal} ${days}`);
     }
+  }
+});
+
+const BODY_PARTS = {
+  gym: ['gym-chest', 'gym-back', 'gym-shoulders', 'gym-thighs', 'gym-arms', 'gym-abs'],
+  home: ['home-chest', 'home-back', 'home-thighs', 'home-shoulders-arms', 'home-abs']
+};
+
+test('gym and home have a workout for each body part, each with its own icon', () => {
+  const marked = Object.keys(WORKOUTS).filter((id) => WORKOUTS[id]!.bodyPart);
+  assert.deepEqual(marked, [...BODY_PARTS.gym, ...BODY_PARTS.home]);
+  for (const [goal, ids] of Object.entries(BODY_PARTS)) {
+    for (const id of ids) assert.equal(WORKOUTS[id]!.goal, goal, id);
+    assert.equal(new Set(ids.map((id) => workoutIcon(WORKOUTS[id]!))).size, ids.length, goal);
   }
 });
 
