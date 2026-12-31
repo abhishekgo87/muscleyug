@@ -1,17 +1,21 @@
 export const color = {
-  background: '#000000',
-  surface: '#141416',
-  raised: '#26262A',
-  line: '#2F2F34',
+  background: '#050B18',
+  surface: '#0F1A2E',
+  raised: '#1C2A45',
+  line: '#263756',
   text: '#FFFFFF',
-  muted: '#A9A9B2',
+  muted: '#A0AEC6',
   /** Behind white text. */
-  accent: '#DB343B',
-  /** Red that stays readable as text on black. */
-  accentText: '#FF7074',
+  accent: '#2563EB',
+  /** Blue that stays readable as text on the dark background. */
+  accentText: '#7FB0FF',
   onAccent: '#FFFFFF',
   done: '#3CCB7F',
-  warning: '#FFB74A'
+  warning: '#FFB74A',
+  /** The big card on the home screen, from its bright corner to its dark one. */
+  hero: ['#123E9C', '#0C2350', '#0F1A2E'] as const,
+  heroLabel: '#C4DAFF',
+  heroText: '#CBD7EA'
 };
 
 /** One file per weight: Android ignores fontWeight on custom fonts. */

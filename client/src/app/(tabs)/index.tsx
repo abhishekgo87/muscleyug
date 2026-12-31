@@ -49,7 +49,7 @@ export default function Today() {
         </View>
       </Row>
 
-      <LinearGradient colors={['#5A1218', '#2A0B10', '#141416']} start={{ x: 1, y: 0 }} end={{ x: 0, y: 1 }} style={styles.hero}>
+      <LinearGradient colors={color.hero} start={{ x: 1, y: 0 }} end={{ x: 0, y: 1 }} style={styles.hero}>
         <View style={styles.heroIcon}>
           <Icon name={workout ? workoutIcon(workout) : doneToday ? 'flame' : 'cardio'} size={118} />
         </View>
@@ -112,10 +112,10 @@ const styles = StyleSheet.create({
   },
   streakNumber: { fontFamily: font.bold, fontSize: 17 },
   hero: { borderRadius: radius + 6, padding: space.l - 4, gap: space.s, overflow: 'hidden', borderWidth: 1, borderColor: color.line },
-  heroIcon: { alignSelf: 'flex-end', marginBottom: -space.l * 2, marginTop: -space.s },
-  heroLabel: { fontFamily: font.semibold, color: '#FFC9CB' },
+  heroIcon: { alignSelf: 'flex-end', marginBottom: -space.l - 12, marginTop: -space.s },
+  heroLabel: { fontFamily: font.semibold, color: color.heroLabel },
   heroTitle: { fontFamily: font.bold, fontSize: 30, lineHeight: 46 },
-  heroText: { color: '#E4D3D5', marginBottom: space.s },
+  heroText: { color: color.heroText, marginBottom: space.s },
   week: { gap: 2 },
   day: { alignItems: 'center', gap: space.s / 2 },
   today: { color: color.text, fontFamily: font.bold },
