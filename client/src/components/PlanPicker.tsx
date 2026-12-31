@@ -35,6 +35,7 @@ export const PlanPicker = ({ initial, action, onDone, footer }: {
         {GOALS.map((g) => (
           <Choice
             key={g}
+            icon={g}
             label={GOAL_TEXT[g].name[state.language]}
             hint={GOAL_TEXT[g].about[state.language]}
             selected={goal === g}
