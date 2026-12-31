@@ -14,7 +14,7 @@ export const AREAS = {
   ],
   shoulders: ['shoulder-press', 'shoulder-press-machine', 'lateral-raise', 'pike-push-up'],
   pull: ['pull-up', 'lat-pulldown', 'barbell-row', 'seated-row', 'face-pull', 'bag-row'],
-  arms: ['triceps-pushdown', 'biceps-curl', 'hammer-curl', 'farmers-carry', 'chair-dip'],
+  arms: ['triceps-pushdown', 'biceps-curl', 'hammer-curl', 'farmers-carry', 'chair-dip', 'bag-curl'],
   abs: ['crunch', 'leg-raise', 'dead-bug'],
   core: ['superman', 'bird-dog', 'plank', 'knee-plank'],
   cardio: ['mountain-climber', 'jumping-jack', 'march', 'sled-push', 'step-back-burpee', 'rowing', 'ski-erg'],
