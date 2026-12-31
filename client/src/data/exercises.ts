@@ -33,5 +33,13 @@ export const EXERCISES: Record<string, Exercise> = {
   'shoulder-press-machine': lift('Shoulder Press Machine', 'Back on the pad. Push the handles up, lower slowly.', 'पीठ पैड पर रखें। हैंडल ऊपर धकेलें, धीरे नीचे लाएं।', 'lateral-raise'),
   'lateral-raise': lift('Lateral Raise', 'Light weight. Raise your arms sideways to shoulder height.', 'हल्का वज़न। हाथ बगल से कंधे की ऊंचाई तक उठाएं।'),
   'chest-fly': lift('Chest Fly', 'Slight bend in your elbows. Open wide, then bring your hands together.', 'कोहनी हल्की मुड़ी। हाथ खोलें, फिर सामने मिलाएं।', 'chest-press-machine'),
-  'triceps-pushdown': lift('Triceps Pushdown', 'Elbows at your sides. Push the cable down until your arms are straight.', 'कोहनी शरीर से लगी। केबल नीचे दबाएं जब तक हाथ सीधे न हों।')
+  'triceps-pushdown': lift('Triceps Pushdown', 'Elbows at your sides. Push the cable down until your arms are straight.', 'कोहनी शरीर से लगी। केबल नीचे दबाएं जब तक हाथ सीधे न हों।'),
+  // Gym: pull
+  'pull-up': body('Pull-up', 'Hang from the bar and pull your chin above it.', 'बार से लटकें और ठुड्डी बार के ऊपर तक खींचें।', 'lat-pulldown'),
+  'lat-pulldown': lift('Lat Pulldown', 'Pull the bar to your upper chest, return slowly.', 'बार ऊपरी छाती तक खींचें, धीरे वापस छोड़ें।', 'seated-row'),
+  'barbell-row': lift('Barbell Row', 'Lean forward, back flat. Pull the bar to your stomach.', 'आगे झुकें, पीठ सीधी। बार पेट तक खींचें।', 'seated-row'),
+  'seated-row': lift('Seated Cable Row', 'Sit tall. Pull the handle to your stomach, squeeze your shoulders back.', 'सीधे बैठें। हैंडल पेट तक खींचें और दोनों कंधे पीछे की ओर मिलाएं।'),
+  'face-pull': lift('Face Pull', 'Pull the rope towards your face, elbows high.', 'रस्सी चेहरे की ओर खींचें, कोहनी ऊपर रखें।'),
+  'biceps-curl': lift('Biceps Curl', 'Elbows still. Curl the weight up, lower slowly.', 'कोहनी एक जगह रखें। हाथ मोड़कर वज़न ऊपर लाएं, धीरे नीचे करें।'),
+  'hammer-curl': lift('Hammer Curl', 'Palms facing each other. Curl up without swinging.', 'हथेलियां आमने-सामने। झूले बिना वज़न ऊपर लाएं।')
 };
