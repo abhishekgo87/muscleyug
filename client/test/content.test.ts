@@ -63,6 +63,17 @@ test('gym and home have a workout for each body part, each with its own icon', (
   }
 });
 
+test('five days at home train every body part once and never repeat an exercise the next day', () => {
+  const week = PLANS.home[5]!;
+  assert.deepEqual(week.filter((id) => id !== null), BODY_PARTS.home);
+  const exercises = (id: string | null | undefined) =>
+    id ? WORKOUTS[id]!.items.map((i) => i.exerciseId).filter((e) => e !== 'march') : [];
+  week.forEach((id, day) => {
+    const next = exercises(week[(day + 1) % 7]);
+    for (const exercise of exercises(id)) assert.ok(!next.includes(exercise), `day ${day}: ${exercise}`);
+  });
+});
+
 test('every workout starts gently', () => {
   for (const [id, workout] of Object.entries(WORKOUTS)) {
     assert.ok(['march', 'easy-run', 'rowing'].includes(workout.items[0]!.exerciseId), id);
