@@ -59,6 +59,12 @@ export const ICONS = {
     gradient('fl1', '#FFB347', '#F0353F') + gradient('fl2', '#FFF3B0', '#FFB020'),
     `<path d="M34 4c2 11 17 17 17 34 0 13-8 22-19 22S13 51 13 39c0-9 5-14 9-20 1 5 3 7 6 8 3-7 1-15 6-23z" fill="url(#fl1)"/><path d="M33 31c1 6 8 9 8 17 0 6-4 11-9 11s-10-4-10-11c0-5 3-8 5-11 1 2 2 3 4 3 2-3 1-6 2-9z" fill="url(#fl2)"/>`
   ),
+  globe: icon(
+    gradient('gl1', '#9AD9FF', '#1F5FE0') + gradient('gl2', '#C9F7E4', '#35C48F'),
+    `<circle cx="32" cy="32" r="26" fill="url(#gl1)"/><path d="M50 13c12 13 10 34-5 42-9 4-19 4-27-1 22 2 38-16 32-41z" fill="#133C9C" opacity=".55"/>
+     <path d="M12 22c5-8 12-12 20-12l3 4-5 4 2 4-7 3-2 6 6 3 1 7-5 7-6-6-1-8-6-5z" fill="url(#gl2)"/><path d="M40 27l8-3 7 4 1 8-6 9-6-2-1-7-5-3z" fill="url(#gl2)"/>
+     <path d="M16 17c4-4 8-6 13-7" stroke="#fff" stroke-width="2.500" stroke-linecap="round" fill="none" opacity=".8"/>`
+  ),
   legs: icon(
     gradient('le1', '#FF9A8B', '#E5384A') + gradient('le2', '#F4F7FA', '#9AA8B8'),
     `<path d="M2 31h60v4H2z" fill="url(#le2)"/><path d="M22 12v46M42 12v46" stroke="#5E6B7A" stroke-width="4" stroke-linecap="round"/><path d="M16 58h12M36 58h12" stroke="#8896A5" stroke-width="4" stroke-linecap="round"/>
