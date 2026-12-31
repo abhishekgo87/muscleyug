@@ -88,6 +88,10 @@ export const WORKOUTS: Record<string, Workout> = {
   'home-core': workout('home', 'Stomach and Stamina', 'पेट और स्टैमिना', 30, [
     ['jumping-jack', 3, 40], ['crunch', 3, 15], ['mountain-climber', 3, 30], ['leg-raise', 3, 10], ['plank', 3, 30]
   ]),
+  // Home, one body part a day: the 5-day plan
+  'home-chest': bodyPart('home', 'Chest', 'छाती', 60, [
+    ['push-up', 3, 8], ['close-push-up', 2, 6], ['knee-push-up', 2, 10], ['incline-push-up', 3, 12]
+  ]),
   // Hybrid: strength plus running
   'hybrid-full': workout('hybrid', 'Full Body Strength', 'पूरे शरीर की ताकत', 120, [
     ['back-squat', 3, 6], ['bench-press', 3, 6], ['lat-pulldown', 3, 8], ['shoulder-press', 2, 8], ['plank', 3, 30]
