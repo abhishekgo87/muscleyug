@@ -21,6 +21,8 @@ export interface WorkoutItem {
 export interface Workout {
   title: Text;
   goal: Goal;
+  /** Trains one body part only; listed in its own group. */
+  bodyPart?: boolean;
   restSeconds: number;
   items: WorkoutItem[];
 }

@@ -18,6 +18,8 @@ const workout = (goal: Goal, en: string, hi: string, restSeconds: number, items:
   }))
 });
 
+const bodyPart = (...details: Parameters<typeof workout>): Workout => ({ ...workout(...details), bodyPart: true });
+
 export const WORKOUTS: Record<string, Workout> = {
   // Physique: more exercises, 10-15 reps
   'physique-push': workout('physique', 'Chest, Shoulders, Triceps', 'छाती, कंधे, ट्राइसेप्स', 75, [
@@ -57,6 +59,25 @@ export const WORKOUTS: Record<string, Workout> = {
   'gym-lower-b': workout('gym', 'Legs B', 'पैर B', 120, [
     ['deadlift', 3, 5], ['leg-press', 3, 8], ['leg-curl', 3, 10], ['leg-raise', 3, 10]
   ]),
+  // Gym, one body part a day. Not part of any weekly plan.
+  'gym-chest': bodyPart('gym', 'Chest', 'छाती', 120, [
+    ['bench-press', 4, 6], ['incline-press', 3, 8], ['chest-fly', 3, 12], ['push-up', 2, 10]
+  ]),
+  'gym-back': bodyPart('gym', 'Back', 'पीठ', 120, [
+    ['lat-pulldown', 4, 8], ['barbell-row', 3, 8], ['seated-row', 3, 10], ['superman', 3, 12]
+  ]),
+  'gym-shoulders': bodyPart('gym', 'Shoulders', 'कंधे', 90, [
+    ['shoulder-press', 4, 8], ['shoulder-press-machine', 3, 10], ['lateral-raise', 3, 12], ['face-pull', 3, 15]
+  ]),
+  'gym-thighs': bodyPart('gym', 'Thighs', 'जांघें', 120, [
+    ['back-squat', 4, 6], ['romanian-deadlift', 3, 8], ['leg-press', 3, 8], ['leg-curl', 3, 10], ['leg-extension', 3, 12]
+  ]),
+  'gym-arms': bodyPart('gym', 'Arms', 'बाजू', 60, [
+    ['biceps-curl', 3, 10], ['triceps-pushdown', 3, 10], ['hammer-curl', 3, 12], ['farmers-carry', 3, 40]
+  ]),
+  'gym-abs': bodyPart('gym', 'Abs', 'पेट', 45, [
+    ['leg-raise', 3, 10], ['crunch', 3, 15], ['mountain-climber', 3, 30], ['plank', 3, 40]
+  ]),
   // Home: no equipment
   'home-legs': workout('home', 'Legs at Home', 'पैरों की exercise, घर पर', 45, [
     ['bodyweight-squat', 3, 15], ['lunge', 3, 12], ['glute-bridge', 3, 15], ['wall-sit', 3, 30], ['calf-raise', 3, 20]
@@ -66,6 +87,22 @@ export const WORKOUTS: Record<string, Workout> = {
   ]),
   'home-core': workout('home', 'Stomach and Stamina', 'पेट और स्टैमिना', 30, [
     ['jumping-jack', 3, 40], ['crunch', 3, 15], ['mountain-climber', 3, 30], ['leg-raise', 3, 10], ['plank', 3, 30]
+  ]),
+  // Home, one body part a day: the 5-day plan
+  'home-chest': bodyPart('home', 'Chest', 'छाती', 60, [
+    ['push-up', 3, 8], ['close-push-up', 2, 6], ['knee-push-up', 2, 10], ['incline-push-up', 3, 12]
+  ]),
+  'home-back': bodyPart('home', 'Back', 'पीठ', 45, [
+    ['bag-row', 4, 12], ['superman', 3, 12], ['bird-dog', 3, 10], ['glute-bridge', 3, 12]
+  ]),
+  'home-thighs': bodyPart('home', 'Thighs', 'जांघें', 45, [
+    ['bodyweight-squat', 3, 15], ['lunge', 3, 12], ['squat-pulse', 2, 15], ['wall-sit', 3, 30]
+  ]),
+  'home-shoulders-arms': bodyPart('home', 'Shoulders and Arms', 'कंधे और बाजू', 60, [
+    ['pike-push-up', 3, 6], ['chair-dip', 3, 8], ['bag-curl', 3, 12], ['close-push-up', 2, 6]
+  ]),
+  'home-abs': bodyPart('home', 'Abs', 'पेट', 45, [
+    ['leg-raise', 3, 8], ['crunch', 3, 12], ['mountain-climber', 3, 20], ['plank', 3, 20]
   ]),
   // Hybrid: strength plus running
   'hybrid-full': workout('hybrid', 'Full Body Strength', 'पूरे शरीर की ताकत', 120, [
@@ -124,7 +161,7 @@ export const PLANS: Record<Goal, Record<number, Week>> = {
   home: {
     3: week('home-legs', 'home-upper', 'home-core'),
     4: week('home-legs', 'home-upper', 'home-core', 'home-legs'),
-    5: week('home-legs', 'home-upper', 'home-core', 'home-legs', 'home-upper'),
+    5: week('home-chest', 'home-back', 'home-thighs', 'home-shoulders-arms', 'home-abs'),
     6: week('home-legs', 'home-upper', 'home-core', 'home-legs', 'home-upper', 'home-core')
   },
   // Jumps need about 48 hours between them, so hybrid-power is never the day before Saturday.

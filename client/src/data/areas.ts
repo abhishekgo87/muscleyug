@@ -9,12 +9,14 @@ export const AREAS = {
     'kettlebell-swing', 'sandbag-lunge', 'wall-ball'
   ],
   push: [
-    'bench-press', 'dumbbell-press', 'chest-press-machine', 'incline-press', 'shoulder-press', 'shoulder-press-machine',
-    'chest-fly', 'push-up', 'knee-push-up', 'incline-push-up', 'pike-push-up'
+    'bench-press', 'dumbbell-press', 'chest-press-machine', 'incline-press', 'chest-fly',
+    'push-up', 'knee-push-up', 'incline-push-up', 'close-push-up'
   ],
+  shoulders: ['shoulder-press', 'shoulder-press-machine', 'lateral-raise', 'pike-push-up'],
   pull: ['pull-up', 'lat-pulldown', 'barbell-row', 'seated-row', 'face-pull', 'bag-row'],
-  physique: ['lateral-raise', 'triceps-pushdown', 'biceps-curl', 'hammer-curl', 'farmers-carry'],
-  core: ['superman', 'bird-dog', 'plank', 'knee-plank', 'crunch', 'leg-raise', 'dead-bug'],
+  arms: ['triceps-pushdown', 'biceps-curl', 'hammer-curl', 'farmers-carry', 'chair-dip', 'bag-curl'],
+  abs: ['crunch', 'leg-raise', 'dead-bug'],
+  core: ['superman', 'bird-dog', 'plank', 'knee-plank'],
   cardio: ['mountain-climber', 'jumping-jack', 'march', 'sled-push', 'step-back-burpee', 'rowing', 'ski-erg'],
   hybrid: ['easy-run', 'fast-run', 'brisk-walk', 'incline-walk'],
   jump: ['jump-squat', 'box-jump', 'burpee-broad-jump']
