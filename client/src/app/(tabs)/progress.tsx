@@ -16,7 +16,7 @@ import { useToday } from '@/lib/useToday';
 
 const SHOWN_WEIGHTS = 8;
 const SHOWN_WORKOUTS = 30;
-const RING = 136;
+const RING = 120;
 
 export default function Progress() {
   const { state, t } = useStore();
@@ -52,7 +52,7 @@ export default function Progress() {
           </Ring>
           <View style={styles.grow}>
             <Txt style={styles.weekLabel}>{t.thisWeek}</Txt>
-            <MetalNumber value={`${done}/${planned}`} size={52} label={t.weekDone(done, planned)} />
+            <MetalNumber value={`${done}/${planned}`} size={40} label={t.weekDone(done, planned)} />
             <Txt style={styles.weekText}>{logs.length ? `${minutes} ${t.minutes}` : t.streakZero}</Txt>
           </View>
         </View>
@@ -61,8 +61,8 @@ export default function Progress() {
       <View style={styles.numbers}>
         {numbers.map(([icon, value, label]) => (
           <Card key={icon} style={styles.number}>
-            <Icon name={icon} size={34} />
-            <MetalNumber value={value} size={32} centered />
+            <Icon name={icon} size={28} />
+            <MetalNumber value={value} size={26} centered />
             <Txt kind="muted" style={styles.numberLabel}>{label}</Txt>
           </Card>
         ))}
@@ -73,7 +73,7 @@ export default function Progress() {
         {weights.length === 0 && <Empty icon="legs" text={t.weightsEmpty} />}
         {weights.map(({ exerciseId, first, best }, i) => (
           <Row key={exerciseId} style={i > 0 ? styles.nextRow : styles.firstRow}>
-            <IconCircle name={exerciseIcon(exerciseId)} size={52} />
+            <IconCircle name={exerciseIcon(exerciseId)} size={44} />
             <View style={styles.grow}>
               <Txt style={styles.name}>{EXERCISES[exerciseId]!.name}</Txt>
               <Txt kind="muted">{t.from(first)}</Txt>
@@ -91,12 +91,12 @@ export default function Progress() {
         {latest.length === 0 && <Empty icon="flame" text={t.historyEmpty} />}
         {latest.map((log, i) => (
           <Row key={log.id} style={i > 0 ? styles.nextRow : styles.firstRow}>
-            <IconCircle name={WORKOUTS[log.workoutId] ? workoutIcon(WORKOUTS[log.workoutId]!) : 'gym'} size={52} />
+            <IconCircle name={WORKOUTS[log.workoutId] ? workoutIcon(WORKOUTS[log.workoutId]!) : 'gym'} size={44} />
             <View style={styles.grow}>
               <Txt style={styles.name}>{WORKOUTS[log.workoutId]?.title[language] ?? log.workoutId}</Txt>
               <Txt kind="muted">{showDate(logDay(log))}</Txt>
             </View>
-            <Ionicons name="checkmark-circle" size={26} color={color.done} />
+            <Ionicons name="checkmark-circle" size={22} color={color.done} />
           </Row>
         ))}
       </Card>
@@ -106,7 +106,7 @@ export default function Progress() {
 
 const Empty = ({ icon, text }: { icon: IconName; text: string }) => (
   <View style={styles.empty}>
-    <Icon name={icon} size={56} />
+    <Icon name={icon} size={46} />
     <Txt kind="muted" style={styles.emptyText}>{text}</Txt>
   </View>
 );
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
   grow: { flex: 1 },
   week: { flexDirection: 'row', alignItems: 'center', gap: space.m },
   man: { width: RING * RING_INSIDE, height: RING * RING_INSIDE },
-  weekLabel: { color: color.heroLabel, fontFamily: font.semibold, fontSize: 16 },
+  weekLabel: { color: color.heroLabel, fontFamily: font.semibold, fontSize: 14 },
   weekText: { color: color.heroText },
   numbers: { flexDirection: 'row', gap: space.s },
   number: { flex: 1, alignItems: 'center', gap: 4, paddingHorizontal: 4 },
@@ -123,10 +123,10 @@ const styles = StyleSheet.create({
   list: { paddingVertical: 4, gap: 0 },
   firstRow: { paddingVertical: 12, gap: 12 },
   nextRow: { paddingVertical: 12, gap: 12, borderTopWidth: 1, borderTopColor: color.line },
-  name: { fontFamily: font.semibold, fontSize: 16 },
+  name: { fontFamily: font.semibold, fontSize: 14 },
   weight: { alignItems: 'flex-end' },
-  best: { fontFamily: font.bold, fontSize: 20, lineHeight: 30 },
-  gain: { color: color.done, fontFamily: font.semibold, fontSize: 14, lineHeight: 22 },
+  best: { fontFamily: font.bold, fontSize: 16, lineHeight: 25 },
+  gain: { color: color.done, fontFamily: font.semibold, fontSize: 12, lineHeight: 19 },
   empty: { alignItems: 'center', gap: space.s, paddingVertical: space.m },
   emptyText: { textAlign: 'center' }
 });
