@@ -6,7 +6,7 @@ import { confirm } from '@/lib/confirm';
 import { addMonths, parseTypedDate, showDate, toDay, typeDate } from '@/lib/dates';
 import { askPermission } from '@/lib/reminders';
 import { useStore } from '@/lib/store';
-import { color, radius, space } from '@/lib/theme';
+import { color, font, radius, space } from '@/lib/theme';
 
 const MONTHS = [1, 3, 6, 12];
 
@@ -65,7 +65,7 @@ export default function MembershipScreen() {
       {endDate ? (
         <Txt kind="heading">{t.endsOn(showDate(endDate))}</Txt>
       ) : (
-        <Txt style={{ color: color.danger }}>{t.badDate}</Txt>
+        <Txt style={{ color: color.warning }}>{t.badDate}</Txt>
       )}
       <Button label={t.save} disabled={!endDate} onPress={save} />
       {membership && <Button label={t.remove} kind="danger" onPress={remove} />}
@@ -74,6 +74,6 @@ export default function MembershipScreen() {
 }
 
 const styles = StyleSheet.create({
-  input: { backgroundColor: color.surface, color: color.text, borderRadius: radius, padding: space.m, fontSize: 18, minHeight: 52 },
+  input: { backgroundColor: color.surface, color: color.text, borderRadius: radius, padding: space.m, fontFamily: font.medium, fontSize: 17, minHeight: 54 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s }
 });
