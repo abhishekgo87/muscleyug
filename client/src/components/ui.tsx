@@ -8,8 +8,11 @@ import { IconCircle } from './Icon';
 
 type Kind = 'title' | 'heading' | 'body' | 'muted';
 
+/** Very large phone text settings are followed only as far as the layout can bear. */
+const MAX_TEXT_SCALE = 1.3;
+
 export const Txt = ({ kind = 'body', style, ...props }: TextProps & { kind?: Kind }) => (
-  <Text {...props} style={[styles.body, styles[kind], style]} />
+  <Text maxFontSizeMultiplier={MAX_TEXT_SCALE} {...props} style={[styles.body, styles[kind], style]} />
 );
 
 export const Screen = ({ children, top = true }: { children: ReactNode; top?: boolean }) => {
@@ -42,7 +45,7 @@ export const HeroCard = ({ children }: { children: ReactNode }) => (
 /** The top line of a card: what it is about, with its icon. */
 export const CardTitle = ({ icon, title, hint, warn = false }: { icon: IconName; title: string; hint?: string; warn?: boolean }) => (
   <View style={styles.cardTitle}>
-    <IconCircle name={icon} size={52} />
+    <IconCircle name={icon} size={44} />
     <View style={styles.choiceText}>
       <Txt kind="heading" style={warn && { color: color.warning }}>{title}</Txt>
       {hint !== undefined && <Txt kind="muted">{hint}</Txt>}
@@ -100,7 +103,7 @@ export const Choice = ({ label, hint, icon, selected, onPress, style }: {
     onPress={onPress}
     style={[styles.choice, hint === undefined && styles.chip, selected && (hint === undefined ? styles.chipOn : styles.choiceOn), style]}
   >
-    {icon && <IconCircle name={icon} size={56} />}
+    {icon && <IconCircle name={icon} size={48} />}
     <View style={hint !== undefined && styles.choiceText}>
       <Txt style={styles.choiceLabel}>{label}</Txt>
       {hint !== undefined && <Txt kind="muted">{hint}</Txt>}
@@ -116,14 +119,14 @@ const styles = StyleSheet.create({
   cardTitle: { flexDirection: 'row', alignItems: 'center', gap: space.m - 4 },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.s },
   // Devanagari needs taller lines than Latin or its upper marks are cut off.
-  body: { color: color.text, fontFamily: font.regular, fontSize: 15, lineHeight: 25 },
-  title: { fontFamily: font.bold, fontSize: 26, lineHeight: 40 },
-  heading: { fontFamily: font.semibold, fontSize: 18, lineHeight: 29 },
-  muted: { fontSize: 14, lineHeight: 23, color: color.muted },
-  button: { minHeight: 54, borderRadius: radius, paddingHorizontal: space.m, alignItems: 'center', justifyContent: 'center' },
+  body: { color: color.text, fontFamily: font.regular, fontSize: 14, lineHeight: 22 },
+  title: { fontFamily: font.bold, fontSize: 22, lineHeight: 34 },
+  heading: { fontFamily: font.semibold, fontSize: 16, lineHeight: 25 },
+  muted: { fontSize: 13, lineHeight: 20, color: color.muted },
+  button: { minHeight: 48, borderRadius: radius, paddingHorizontal: space.m, alignItems: 'center', justifyContent: 'center' },
   buttonMain: { backgroundColor: color.accent },
   buttonSoft: { backgroundColor: color.raised },
-  buttonText: { fontFamily: font.semibold, fontSize: 16, textAlign: 'center' },
+  buttonText: { fontFamily: font.semibold, fontSize: 15, textAlign: 'center' },
   dim: { opacity: 0.6 },
   choice: {
     backgroundColor: color.surface,
@@ -135,9 +138,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 14
   },
-  chip: { minHeight: 48, borderRadius: 24, paddingVertical: 9, backgroundColor: color.raised, borderColor: color.raised, alignItems: 'center', justifyContent: 'center' },
+  chip: { minHeight: 44, borderRadius: 24, paddingVertical: 9, backgroundColor: color.raised, borderColor: color.raised, alignItems: 'center', justifyContent: 'center' },
   chipOn: { backgroundColor: color.accent, borderColor: color.accentText, boxShadow: glow },
   choiceOn: { borderColor: color.accentText },
   choiceText: { flex: 1 },
-  choiceLabel: { fontFamily: font.semibold, fontSize: 16 }
+  choiceLabel: { fontFamily: font.semibold, fontSize: 15 }
 });
