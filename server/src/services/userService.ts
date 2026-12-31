@@ -1,6 +1,7 @@
 import crypto from 'crypto';
-import { createUser, RepositoryError } from '../repositories/userRepository';
-import { SafeUser } from '../types/database.types';
+import { createUser } from '../repositories/userRepository';
+import { RepositoryError, UNIQUE_VIOLATION } from '../repositories/repositoryError';
+import { SafeUser, User } from '../types/database.types';
 import { hashPassword } from '../utils/password';
 
 export interface CreateUserData {
@@ -16,32 +17,29 @@ export class UserAlreadyExistsError extends Error {
   }
 }
 
+export const toSafeUser = (user: User): SafeUser => ({
+  id: user.id,
+  name: user.name,
+  email: user.email,
+  created_at: user.created_at
+});
+
 export const registerUser = async (userData: CreateUserData): Promise<SafeUser> => {
   const hashedPassword = await hashPassword(userData.password);
-  const userId = crypto.randomUUID();
-  const createdAt = new Date().toISOString();
 
   try {
     const userRecord = await createUser({
-      id: userId,
+      id: crypto.randomUUID(),
       name: userData.name,
       email: userData.email,
       password: hashedPassword,
-      created_at: createdAt
+      created_at: new Date().toISOString()
     });
-
-    return {
-      id: userRecord.id,
-      name: userRecord.name,
-      email: userRecord.email,
-      created_at: userRecord.created_at
-    };
+    return toSafeUser(userRecord);
   } catch (err: unknown) {
-    // Error code 23505 represents a unique constraint violation in PostgreSQL
-    if (err instanceof RepositoryError && err.code === '23505') {
+    if (err instanceof RepositoryError && err.code === UNIQUE_VIOLATION) {
       throw new UserAlreadyExistsError();
     }
     throw err;
   }
 };
-
