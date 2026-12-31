@@ -216,7 +216,7 @@ export default function WorkoutScreen() {
       </View>
 
       <View style={styles.title}>
-        <IconCircle name={exerciseIcon(exerciseId)} size={72} />
+        <IconCircle name={exerciseIcon(exerciseId)} size={58} />
         <Txt kind="title" style={styles.name}>{exercise.name}</Txt>
       </View>
       <Txt>{exercise.how[language]}</Txt>
@@ -255,7 +255,7 @@ export default function WorkoutScreen() {
               onPress={() => pressSet(i)}
               style={[styles.set, set !== null && styles.setDone, runningSet === i && styles.setRunning]}
             >
-              {set ? <Ionicons name="checkmark" size={32} color={color.background} /> : <Txt kind="heading">{i + 1}</Txt>}
+              {set ? <Ionicons name="checkmark" size={28} color={color.background} /> : <Txt kind="heading">{i + 1}</Txt>}
             </Pressable>
           ))}
         </View>
@@ -294,17 +294,17 @@ const styles = StyleSheet.create({
   bar: { flexDirection: 'row', gap: 4 },
   barPart: { flex: 1, height: 6, borderRadius: 3, backgroundColor: color.raised },
   title: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  name: { flex: 1, fontSize: 23, lineHeight: 34 },
+  name: { flex: 1, fontSize: 20, lineHeight: 31 },
   barNow: { backgroundColor: color.accentText },
   barDone: { backgroundColor: color.done },
   steppers: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s },
   stepper: { flexGrow: 1, flexBasis: 180 },
   step: { width: 48, height: 48, borderRadius: radius, backgroundColor: color.raised, alignItems: 'center', justifyContent: 'center' },
-  input: { flex: 1, minWidth: 0, minHeight: 48, padding: 0, color: color.text, fontFamily: font.semibold, fontSize: 19, textAlign: 'center' },
+  input: { flex: 1, minWidth: 0, minHeight: 48, padding: 0, color: color.text, fontFamily: font.semibold, fontSize: 17, textAlign: 'center' },
   sets: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
-  set: { width: 64, height: 64, borderRadius: 32, borderWidth: 2, borderColor: color.muted, alignItems: 'center', justifyContent: 'center' },
+  set: { width: 56, height: 56, borderRadius: 28, borderWidth: 2, borderColor: color.muted, alignItems: 'center', justifyContent: 'center' },
   setDone: { backgroundColor: color.done, borderColor: color.done },
   setRunning: { borderColor: color.accentText },
-  clock: { fontFamily: font.bold, fontSize: 50, lineHeight: 66, textAlign: 'center', fontVariant: ['tabular-nums'] },
+  clock: { fontFamily: font.bold, fontSize: 44, lineHeight: 58, textAlign: 'center', fontVariant: ['tabular-nums'] },
   bottom: { marginTop: 'auto', gap: space.s }
 });
