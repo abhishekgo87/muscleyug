@@ -23,7 +23,7 @@ const Screens = () => {
         headerShown: false,
         headerStyle: { backgroundColor: color.background },
         headerTintColor: color.text,
-        headerTitleStyle: { fontFamily: font.semibold, fontSize: 18 },
+        headerTitleStyle: { fontFamily: font.semibold, fontSize: 17 },
         headerShadowVisible: false,
         contentStyle: { backgroundColor: color.background }
       }}
