@@ -4,6 +4,7 @@ import { ImageSourcePropType } from 'react-native';
 export const PICTURES: Record<string, readonly ImageSourcePropType[]> = {
   'back-squat': [require('../../assets/exercises/back-squat-1.webp'), require('../../assets/exercises/back-squat-2.webp')],
   'goblet-squat': [require('../../assets/exercises/goblet-squat-1.webp'), require('../../assets/exercises/goblet-squat-2.webp')],
+  'leg-press': [require('../../assets/exercises/leg-press-1.webp')],
   deadlift: [require('../../assets/exercises/deadlift-1.webp'), require('../../assets/exercises/deadlift-2.webp')],
   'bench-press': [require('../../assets/exercises/bench-press-1.webp'), require('../../assets/exercises/bench-press-2.webp')],
   'pull-up': [require('../../assets/exercises/pull-up-1.webp'), require('../../assets/exercises/pull-up-2.webp')],
