@@ -1,14 +1,30 @@
 export const color = {
-  background: '#11161C',
-  surface: '#1C232B',
-  raised: '#28313B',
-  text: '#F5F7F9',
-  muted: '#A3AFBB',
-  accent: '#FFB020',
-  onAccent: '#231700',
-  done: '#45D690',
-  danger: '#FF8A7A'
+  background: '#050B18',
+  surface: '#0F1A2E',
+  raised: '#1C2A45',
+  line: '#263756',
+  text: '#FFFFFF',
+  muted: '#A0AEC6',
+  /** Behind white text. */
+  accent: '#2563EB',
+  /** Blue that stays readable as text on the dark background. */
+  accentText: '#7FB0FF',
+  onAccent: '#FFFFFF',
+  done: '#3CCB7F',
+  warning: '#FFB74A',
+  /** The big card on the home screen, from its bright corner to its dark one. */
+  hero: ['#123E9C', '#0C2350', '#0F1A2E'] as const,
+  heroLabel: '#C4DAFF',
+  heroText: '#CBD7EA'
+};
+
+/** One file per weight: Android ignores fontWeight on custom fonts. */
+export const font = {
+  regular: 'Poppins_400Regular',
+  medium: 'Poppins_500Medium',
+  semibold: 'Poppins_600SemiBold',
+  bold: 'Poppins_700Bold'
 };
 
 export const space = { s: 8, m: 16, l: 24 };
-export const radius = 14;
+export const radius = 18;

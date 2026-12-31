@@ -6,7 +6,7 @@ export interface Exercise {
   name: string;
   how: Text;
   /** 'seconds' exercises run on a timer; their `reps` are seconds everywhere in the app. */
-  unit: 'reps' | 'seconds';
+  unit: 'reps' | 'seconds' | 'steps';
   weighted: boolean;
   /** Offered when the user taps "I can't do this". */
   easier?: string;

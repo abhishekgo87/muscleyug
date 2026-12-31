@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { AREAS } from '../src/data/areas';
 import { EXERCISES } from '../src/data/exercises';
 import { PLANS, WORKOUTS } from '../src/data/workouts';
 
@@ -26,6 +27,10 @@ test('"I can\'t do this" always ends, never loops', () => {
 
 test('jumps always have an easier option without jumping', () => {
   for (const id of JUMPS) assert.ok(EXERCISES[id]!.easier && !JUMPS.includes(EXERCISES[id]!.easier!), id);
+});
+
+test('every exercise has exactly one icon', () => {
+  assert.deepEqual(Object.values(AREAS).flat().sort(), Object.keys(EXERCISES).sort());
 });
 
 test('workouts use known exercises and plans use workouts of their own type', () => {

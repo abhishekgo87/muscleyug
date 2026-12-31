@@ -4,7 +4,9 @@ import { EXERCISES } from '@/data/exercises';
 import { WORKOUTS } from '@/data/workouts';
 import { showDate } from '@/lib/dates';
 import { useStore } from '@/lib/store';
-import { color, space } from '@/lib/theme';
+import { exerciseIcon, workoutIcon } from '@/data/areas';
+import { IconCircle } from '@/components/Icon';
+import { color, font, space } from '@/lib/theme';
 import { logDay, streak, weightProgress } from '@/lib/training';
 import { useToday } from '@/lib/useToday';
 
@@ -42,6 +44,7 @@ export default function Progress() {
         {weights.length === 0 && <Txt kind="muted">{t.weightsEmpty}</Txt>}
         {weights.map(({ exerciseId, first, best }) => (
           <Row key={exerciseId}>
+            <IconCircle name={exerciseIcon(exerciseId)} size={44} />
             <View style={styles.grow}>
               <Txt>{EXERCISES[exerciseId]!.name}</Txt>
               <Txt kind="muted">{t.from(first)}</Txt>
@@ -56,6 +59,7 @@ export default function Progress() {
         {latest.length === 0 && <Txt kind="muted">{t.historyEmpty}</Txt>}
         {latest.map((log) => (
           <Row key={log.id}>
+            <IconCircle name={WORKOUTS[log.workoutId] ? workoutIcon(WORKOUTS[log.workoutId]!) : 'gym'} size={44} />
             <Txt style={styles.grow}>{WORKOUTS[log.workoutId]?.title[language] ?? log.workoutId}</Txt>
             <Txt kind="muted">{showDate(logDay(log))}</Txt>
           </Row>
@@ -68,6 +72,6 @@ export default function Progress() {
 const styles = StyleSheet.create({
   numbers: { flexDirection: 'row', gap: space.m },
   number: { flex: 1 },
-  value: { fontSize: 34, lineHeight: 44, fontWeight: '800' },
+  value: { fontFamily: font.bold, fontSize: 32, lineHeight: 44 },
   grow: { flex: 1 }
 });
