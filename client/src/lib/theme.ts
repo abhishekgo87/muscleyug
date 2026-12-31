@@ -1,10 +1,10 @@
 export const color = {
-  background: '#050B18',
-  surface: '#0F1A2E',
-  raised: '#1C2A45',
-  line: '#263756',
+  background: '#0A0B0F',
+  surface: '#14161B',
+  raised: '#22252D',
+  line: '#2B2F38',
   text: '#FFFFFF',
-  muted: '#A0AEC6',
+  muted: '#A5ABB8',
   /** Behind white text. */
   accent: '#2563EB',
   /** Blue that stays readable as text on the dark background. */
@@ -13,11 +13,13 @@ export const color = {
   done: '#3CCB7F',
   warning: '#FFB74A',
   /** The big card on the home screen, from its bright corner to its dark one. */
-  hero: ['#123E9C', '#0C2350', '#0F1A2E'] as const,
-  heroLabel: '#C4DAFF',
-  heroText: '#CBD7EA',
+  hero: ['#1F3E80', '#181C27', '#14161B'] as const,
+  heroLabel: '#B9C6DC',
+  heroText: '#CDD2DC',
   /** The bright edge of the cards that matter most. */
-  edge: '#2F62C4'
+  edge: '#3A4150',
+  /** The round plate behind an icon. */
+  badge: ['#333842', '#15171C'] as const
 };
 
 /** One file per weight: Android ignores fontWeight on custom fonts. */
@@ -31,4 +33,4 @@ export const font = {
 export const space = { s: 8, m: 16, l: 24 };
 export const radius = 18;
 /** Blue light around the cards and buttons that matter most. */
-export const glow = '0px 0px 22px rgba(47, 123, 255, 0.38)';
+export const glow = '0px 0px 16px rgba(47, 123, 255, 0.28)';
