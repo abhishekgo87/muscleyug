@@ -25,7 +25,7 @@ export const MembershipCard = () => {
   return (
     <Card>
       <Txt kind="muted">{membership.gymName || t.membership}</Txt>
-      <Txt kind="heading" style={left <= WARN_DAYS_BEFORE[0]! && { color: color.danger }}>{status}</Txt>
+      <Txt kind="heading" style={left <= WARN_DAYS_BEFORE[0]! && { color: color.warning }}>{status}</Txt>
       {left >= 0 && <Txt kind="muted">{t.endsOn(showDate(membership.endDate))}</Txt>}
       <Button label={t.change} kind="soft" onPress={open} />
     </Card>
