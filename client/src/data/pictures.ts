@@ -14,6 +14,7 @@ export const PICTURES: Record<string, readonly ImageSourcePropType[]> = {
   'dumbbell-press': [require('../../assets/exercises/dumbbell-press-1.webp'), require('../../assets/exercises/dumbbell-press-2.webp')],
   'chest-press-machine': [require('../../assets/exercises/chest-press-machine-1.webp'), require('../../assets/exercises/chest-press-machine-2.webp')],
   'incline-press': [require('../../assets/exercises/incline-press-1.webp'), require('../../assets/exercises/incline-press-2.webp')],
+  'shoulder-press': [require('../../assets/exercises/shoulder-press-1.webp')],
   'pull-up': [require('../../assets/exercises/pull-up-1.webp'), require('../../assets/exercises/pull-up-2.webp')],
   'push-up': [require('../../assets/exercises/push-up-1.webp'), require('../../assets/exercises/push-up-2.webp')],
   plank: [require('../../assets/exercises/plank-1.webp')],
