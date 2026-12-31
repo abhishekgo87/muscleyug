@@ -31,7 +31,9 @@ export const strings = {
     restHint: 'Rest is when your muscles grow. Sleep well and drink water.',
     doneToday: 'Done for today',
     doneHint: 'Well done. See you at the next workout.',
-    exercisesAndTime: (n: number, minutes: number) => `${n} exercises, about ${minutes} minutes`,
+    exerciseCount: (n: number) => (n === 1 ? '1 exercise' : `${n} exercises`),
+    shortMinutes: (n: number) => `${n} min`,
+    exercisesAndTime: (n: number, minutes: number) => `${n} ${n === 1 ? 'exercise' : 'exercises'}, about ${minutes} minutes`,
     startWorkout: 'Start workout',
     continueWorkout: 'Continue workout',
     trainAnyway: 'I still want to train',
@@ -147,6 +149,8 @@ export const strings = {
     restHint: 'मसल्स आराम के समय बनती हैं। अच्छी नींद लें और पानी पिएं।',
     doneToday: 'आज का हो गया',
     doneHint: 'बहुत बढ़िया। अगले workout में मिलते हैं।',
+    exerciseCount: (n: number) => `${n} exercise`,
+    shortMinutes: (n: number) => `${n} मिनट`,
     exercisesAndTime: (n: number, minutes: number) => `${n} exercise, करीब ${minutes} मिनट`,
     startWorkout: 'Workout शुरू करें',
     continueWorkout: 'Workout जारी रखें',
@@ -260,6 +264,6 @@ export const GOAL_TEXT: Record<Goal, { name: Text; about: Text }> = {
 };
 
 export const WEEKDAYS: Record<Language, string[]> = {
-  en: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
-  hi: ['सो', 'मं', 'बु', 'गु', 'शु', 'श', 'र']
+  en: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+  hi: ['सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि', 'रवि']
 };
