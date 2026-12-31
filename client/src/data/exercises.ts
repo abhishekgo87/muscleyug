@@ -41,5 +41,27 @@ export const EXERCISES: Record<string, Exercise> = {
   'seated-row': lift('Seated Cable Row', 'Sit tall. Pull the handle to your stomach, squeeze your shoulders back.', 'सीधे बैठें। हैंडल पेट तक खींचें और दोनों कंधे पीछे की ओर मिलाएं।'),
   'face-pull': lift('Face Pull', 'Pull the rope towards your face, elbows high.', 'रस्सी चेहरे की ओर खींचें, कोहनी ऊपर रखें।'),
   'biceps-curl': lift('Biceps Curl', 'Elbows still. Curl the weight up, lower slowly.', 'कोहनी एक जगह रखें। हाथ मोड़कर वज़न ऊपर लाएं, धीरे नीचे करें।'),
-  'hammer-curl': lift('Hammer Curl', 'Palms facing each other. Curl up without swinging.', 'हथेलियां आमने-सामने। झूले बिना वज़न ऊपर लाएं।')
+  'hammer-curl': lift('Hammer Curl', 'Palms facing each other. Curl up without swinging.', 'हथेलियां आमने-सामने। झूले बिना वज़न ऊपर लाएं।'),
+  // Home
+  'bodyweight-squat': body('Squat', 'Feet shoulder-width. Sit back as if on a chair, then stand.', 'पैर कंधे जितनी दूरी पर। जैसे कुर्सी पर बैठ रहे हों, फिर खड़े हों।', 'chair-squat'),
+  'chair-squat': body('Chair Squat', 'Sit on a chair softly and stand up without using your hands.', 'कुर्सी पर धीरे बैठें और हाथ लगाए बिना खड़े हों।'),
+  'push-up': body('Push-up', 'Body in one straight line. Chest close to the floor, push up.', 'शरीर एक सीधी लाइन में। छाती ज़मीन के पास लाएं, फिर ऊपर उठें।', 'knee-push-up'),
+  'knee-push-up': body('Knee Push-up', 'A push-up with your knees on the floor.', 'घुटने ज़मीन पर रखकर पुश-अप करें।', 'incline-push-up'),
+  'incline-push-up': body('Wall or Table Push-up', 'Hands on a wall or a steady table. Lean in and push away.', 'हाथ दीवार या मज़बूत मेज़ पर। पास जाएं, फिर धक्का दें।'),
+  'pike-push-up': body('Pike Push-up', 'Hips high like a triangle. Lower your head towards the floor, push up.', 'कूल्हे ऊपर, त्रिकोण जैसा शरीर। सिर ज़मीन की ओर लाएं, ऊपर धक्का दें।', 'knee-push-up'),
+  'bag-row': body('Backpack Row', 'Fill a bag with books. Lean forward, back flat. Pull the bag to your stomach, lower slowly.', 'बैग में किताबें भरें। आगे झुकें, पीठ सीधी रखें। बैग पेट तक खींचें, धीरे नीचे लाएं।', 'bird-dog'),
+  lunge: body('Lunge', 'Step forward and lower your back knee. Count both legs together.', 'आगे कदम रखें और पीछे का घुटना नीचे लाएं। दोनों पैर मिलाकर गिनें।', 'chair-squat'),
+  'glute-bridge': body('Glute Bridge', 'Lie on your back, knees bent. Lift your hips and squeeze.', 'पीठ के बल लेटें, घुटने मुड़े। कूल्हे ऊपर उठाएं और कसें।'),
+  'wall-sit': timed('Wall Sit', 'Back on the wall, knees bent as if sitting. Hold.', 'पीठ दीवार से लगाएं, घुटने मोड़कर बैठने जैसी स्थिति में रुकें।', 'glute-hold'),
+  'glute-hold': timed('Glute Bridge Hold', 'Lift your hips and stay there. Keep breathing.', 'कूल्हे ऊपर उठाकर रुकें। सांस लेते रहें।'),
+  superman: body('Superman', 'Lie on your stomach. Lift your arms and legs a little, pause, lower.', 'पेट के बल लेटें। हाथ-पैर थोड़े उठाएं, रुकें, नीचे लाएं।', 'bird-dog'),
+  'bird-dog': body('Bird Dog', 'On hands and knees. Stretch the opposite arm and leg, then switch.', 'हाथ और घुटनों के बल आएं। दायां हाथ और बायां पैर सीधा करें, फिर बदलें।'),
+  plank: timed('Plank', 'On your elbows and toes, body straight. Do not let your hips drop.', 'कोहनी और पंजों पर, शरीर सीधा। कूल्हे नीचे न गिरने दें।', 'knee-plank'),
+  'knee-plank': timed('Knee Plank', 'A plank with your knees on the floor.', 'घुटने ज़मीन पर रखकर प्लैंक करें।'),
+  crunch: body('Crunch', 'Lift only your shoulders off the floor. Do not pull your neck.', 'सिर्फ़ कंधे ज़मीन से उठाएं। गर्दन न खींचें।', 'dead-bug'),
+  'leg-raise': body('Leg Raise', 'Lie on your back, lower back pressed to the floor. Raise your legs, lower slowly. Bend your knees if your back lifts.', 'पीठ के बल लेटें, कमर ज़मीन से लगी रहे। पैर उठाएं, धीरे नीचे लाएं। कमर उठे तो घुटने मोड़ लें।', 'dead-bug'),
+  'dead-bug': body('Dead Bug', 'On your back, arms and knees up. Slowly lower the opposite arm and leg, then switch.', 'पीठ के बल लेटें, हाथ और घुटने ऊपर। दायां हाथ और बायां पैर धीरे नीचे लाएं, फिर बदलें।'),
+  'mountain-climber': timed('Mountain Climber', 'In a push-up position, bring your knees to your chest one by one, fast.', 'पुश-अप की स्थिति में घुटने बारी-बारी तेज़ी से छाती तक लाएं।', 'march'),
+  'jumping-jack': timed('Jumping Jacks', 'Jump your feet apart and raise your arms, then return.', 'कूदकर पैर खोलें और हाथ ऊपर करें, फिर वापस आएं।', 'march'),
+  march: timed('Fast March', 'March on the spot, knees high, arms moving. No jumping.', 'एक जगह तेज़ चलें, घुटने ऊपर, हाथ चलाते रहें। कूदना नहीं है।')
 };
