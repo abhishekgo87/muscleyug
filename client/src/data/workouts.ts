@@ -95,6 +95,9 @@ export const WORKOUTS: Record<string, Workout> = {
   'home-back': bodyPart('home', 'Back', 'पीठ', 45, [
     ['bag-row', 4, 12], ['superman', 3, 12], ['bird-dog', 3, 10], ['glute-bridge', 3, 12]
   ]),
+  'home-thighs': bodyPart('home', 'Thighs', 'जांघें', 45, [
+    ['bodyweight-squat', 3, 15], ['lunge', 3, 12], ['squat-pulse', 2, 15], ['wall-sit', 3, 30]
+  ]),
   // Hybrid: strength plus running
   'hybrid-full': workout('hybrid', 'Full Body Strength', 'पूरे शरीर की ताकत', 120, [
     ['back-squat', 3, 6], ['bench-press', 3, 6], ['lat-pulldown', 3, 8], ['shoulder-press', 2, 8], ['plank', 3, 30]
