@@ -15,7 +15,9 @@ export const color = {
   /** The big card on the home screen, from its bright corner to its dark one. */
   hero: ['#123E9C', '#0C2350', '#0F1A2E'] as const,
   heroLabel: '#C4DAFF',
-  heroText: '#CBD7EA'
+  heroText: '#CBD7EA',
+  /** The bright edge of the cards that matter most. */
+  edge: '#2F62C4'
 };
 
 /** One file per weight: Android ignores fontWeight on custom fonts. */
@@ -28,3 +30,5 @@ export const font = {
 
 export const space = { s: 8, m: 16, l: 24 };
 export const radius = 18;
+/** Blue light around the cards and buttons that matter most. */
+export const glow = '0px 0px 22px rgba(47, 123, 255, 0.38)';
