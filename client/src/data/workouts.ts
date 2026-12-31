@@ -56,5 +56,15 @@ export const WORKOUTS: Record<string, Workout> = {
   ]),
   'gym-lower-b': workout('gym', 'Legs B', 'पैर B', 120, [
     ['deadlift', 3, 5], ['leg-press', 3, 8], ['leg-curl', 3, 10], ['leg-raise', 3, 10]
+  ]),
+  // Home: no equipment
+  'home-legs': workout('home', 'Legs at Home', 'पैरों की exercise, घर पर', 45, [
+    ['bodyweight-squat', 3, 15], ['lunge', 3, 12], ['glute-bridge', 3, 15], ['wall-sit', 3, 30], ['calf-raise', 3, 20]
+  ]),
+  'home-upper': workout('home', 'Chest, Arms and Back at Home', 'छाती, बाजू और पीठ की exercise, घर पर', 45, [
+    ['push-up', 3, 10], ['bag-row', 3, 12], ['superman', 3, 12], ['pike-push-up', 2, 8], ['plank', 3, 30]
+  ]),
+  'home-core': workout('home', 'Stomach and Stamina', 'पेट और स्टैमिना', 30, [
+    ['jumping-jack', 3, 40], ['crunch', 3, 15], ['mountain-climber', 3, 30], ['leg-raise', 3, 10], ['plank', 3, 30]
   ])
 };
