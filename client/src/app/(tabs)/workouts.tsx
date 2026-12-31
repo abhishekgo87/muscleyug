@@ -6,7 +6,7 @@ import { Ring } from '@/components/Ring';
 import { HeroCard, Screen, Txt } from '@/components/ui';
 import { useStartWorkout } from '@/components/useStartWorkout';
 import { workoutIcon } from '@/data/areas';
-import { Goal } from '@/data/types';
+import { Goal, Workout } from '@/data/types';
 import { WORKOUTS } from '@/data/workouts';
 import { GOAL_TEXT } from '@/lib/i18n';
 import { useStore } from '@/lib/store';
@@ -23,6 +23,34 @@ export default function Workouts() {
   const { workoutId: nextId } = useTodaysWorkout();
   const params = useLocalSearchParams<{ goal?: string }>();
   const goal = GOALS.find((g) => g === params.goal) ?? state.profile?.goal ?? 'home';
+  const workouts = Object.entries(WORKOUTS).filter(([, workout]) => workout.goal === goal);
+  const bodyParts = workouts.filter(([, workout]) => workout.bodyPart);
+  const others = workouts.filter(([, workout]) => !workout.bodyPart);
+
+  const row = ([id, workout]: [string, Workout]) => {
+    const isNext = id === nextId;
+    return (
+      <Pressable
+        key={id}
+        accessibilityRole="button"
+        onPress={() => startWorkout(id)}
+        style={({ pressed }) => [styles.workout, isNext && styles.workoutNext, pressed && styles.pressed]}
+      >
+        <IconCircle name={workoutIcon(workout)} size={46} />
+        <View style={styles.grow}>
+          {isNext && <Txt style={styles.nextLabel}>{active ? t.continueWorkout : t.today}</Txt>}
+          <Txt style={styles.name}>{workout.title[language]}</Txt>
+          <View style={styles.facts}>
+            <Fact icon="barbell-outline" text={t.exerciseCount(workout.items.length)} />
+            <Fact icon="time-outline" text={t.shortMinutes(workoutMinutes(workout))} />
+          </View>
+        </View>
+        <View style={[styles.play, isNext && styles.playNext]}>
+          <Ionicons name="play" size={16} color={isNext ? color.onAccent : color.accentText} style={styles.playIcon} />
+        </View>
+      </Pressable>
+    );
+  };
 
   return (
     <Screen>
@@ -57,32 +85,10 @@ export default function Workouts() {
         </View>
       </HeroCard>
 
-      {Object.entries(WORKOUTS)
-        .filter(([, workout]) => workout.goal === goal)
-        .map(([id, workout]) => {
-          const isNext = id === nextId;
-          return (
-            <Pressable
-              key={id}
-              accessibilityRole="button"
-              onPress={() => startWorkout(id)}
-              style={({ pressed }) => [styles.workout, isNext && styles.workoutNext, pressed && styles.pressed]}
-            >
-              <IconCircle name={workoutIcon(workout)} size={46} />
-              <View style={styles.grow}>
-                {isNext && <Txt style={styles.nextLabel}>{active ? t.continueWorkout : t.today}</Txt>}
-                <Txt style={styles.name}>{workout.title[language]}</Txt>
-                <View style={styles.facts}>
-                  <Fact icon="barbell-outline" text={t.exerciseCount(workout.items.length)} />
-                  <Fact icon="time-outline" text={t.shortMinutes(workoutMinutes(workout))} />
-                </View>
-              </View>
-              <View style={[styles.play, isNext && styles.playNext]}>
-                <Ionicons name="play" size={16} color={isNext ? color.onAccent : color.accentText} style={styles.playIcon} />
-              </View>
-            </Pressable>
-          );
-        })}
+      {bodyParts.length > 0 && <Txt kind="heading">{t.byBodyPart}</Txt>}
+      {bodyParts.map(row)}
+      {bodyParts.length > 0 && <Txt kind="heading">{t.moreWorkouts}</Txt>}
+      {others.map(row)}
     </Screen>
   );
 }
