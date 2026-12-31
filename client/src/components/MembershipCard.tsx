@@ -1,9 +1,8 @@
 import { router } from 'expo-router';
 import { useStore } from '@/lib/store';
 import { showDate, toDay } from '@/lib/dates';
-import { color } from '@/lib/theme';
 import { membershipDaysLeft, WARN_DAYS_BEFORE } from '@/lib/training';
-import { Button, Card, Txt } from './ui';
+import { Button, Card, CardTitle } from './ui';
 
 export const MembershipCard = () => {
   const { state, t } = useStore();
@@ -13,8 +12,7 @@ export const MembershipCard = () => {
   if (!membership) {
     return (
       <Card>
-        <Txt kind="heading">{t.membership}</Txt>
-        <Txt kind="muted">{t.membershipAdd}</Txt>
+        <CardTitle icon="membership" title={t.membership} hint={t.membershipAdd} />
         <Button label={t.add} kind="soft" onPress={open} />
       </Card>
     );
@@ -24,9 +22,12 @@ export const MembershipCard = () => {
   const status = left < 0 ? t.ended : left === 0 ? t.endsToday : t.daysLeft(left);
   return (
     <Card>
-      <Txt kind="muted">{membership.gymName || t.membership}</Txt>
-      <Txt kind="heading" style={left <= WARN_DAYS_BEFORE[0]! && { color: color.warning }}>{status}</Txt>
-      {left >= 0 && <Txt kind="muted">{t.endsOn(showDate(membership.endDate))}</Txt>}
+      <CardTitle
+        icon="membership"
+        title={status}
+        hint={[membership.gymName || t.membership, left >= 0 && t.endsOn(showDate(membership.endDate))].filter(Boolean).join('\n')}
+        warn={left <= WARN_DAYS_BEFORE[0]!}
+      />
       <Button label={t.change} kind="soft" onPress={open} />
     </Card>
   );
