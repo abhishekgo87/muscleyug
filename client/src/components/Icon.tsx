@@ -1,5 +1,5 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { useId } from 'react';
-import { View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import { IconName, ICONS } from '@/data/icons';
 import { color } from '@/lib/theme';
@@ -12,18 +12,20 @@ export const Icon = ({ name, size }: { name: IconName; size: number }) => {
 };
 
 export const IconCircle = ({ name, size }: { name: IconName; size: number }) => (
-  <View
+  <LinearGradient
+    colors={color.badge}
+    start={{ x: 0, y: 0 }}
+    end={{ x: 0.8, y: 1 }}
     style={{
       width: size,
       height: size,
       borderRadius: size / 2,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: color.surface,
       borderWidth: 1,
-      borderColor: color.line
+      borderColor: color.edge
     }}
   >
-    <Icon name={name} size={Math.round(size * 0.6)} />
-  </View>
+    <Icon name={name} size={Math.round(size * 0.58)} />
+  </LinearGradient>
 );
