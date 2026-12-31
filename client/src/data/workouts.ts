@@ -69,6 +69,9 @@ export const WORKOUTS: Record<string, Workout> = {
   'gym-shoulders': bodyPart('gym', 'Shoulders', 'कंधे', 90, [
     ['shoulder-press', 4, 8], ['shoulder-press-machine', 3, 10], ['lateral-raise', 3, 12], ['face-pull', 3, 15]
   ]),
+  'gym-thighs': bodyPart('gym', 'Thighs', 'जांघें', 120, [
+    ['back-squat', 4, 6], ['romanian-deadlift', 3, 8], ['leg-press', 3, 8], ['leg-curl', 3, 10], ['leg-extension', 3, 12]
+  ]),
   // Home: no equipment
   'home-legs': workout('home', 'Legs at Home', 'पैरों की exercise, घर पर', 45, [
     ['bodyweight-squat', 3, 15], ['lunge', 3, 12], ['glute-bridge', 3, 15], ['wall-sit', 3, 30], ['calf-raise', 3, 20]
