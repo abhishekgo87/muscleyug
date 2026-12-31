@@ -18,7 +18,7 @@ export const PICTURES: Record<string, readonly ImageSourcePropType[]> = {
   'shoulder-press-machine': [require('../../assets/exercises/shoulder-press-machine-1.webp'), require('../../assets/exercises/shoulder-press-machine-2.webp')],
   'lateral-raise': [require('../../assets/exercises/lateral-raise-1.webp'), require('../../assets/exercises/lateral-raise-2.webp')],
   'chest-fly': [require('../../assets/exercises/chest-fly-1.webp'), require('../../assets/exercises/chest-fly-2.webp')],
-  'triceps-pushdown': [require('../../assets/exercises/triceps-pushdown-1.webp')],
+  'triceps-pushdown': [require('../../assets/exercises/triceps-pushdown-1.webp'), require('../../assets/exercises/triceps-pushdown-2.webp')],
   'pull-up': [require('../../assets/exercises/pull-up-1.webp'), require('../../assets/exercises/pull-up-2.webp')],
   'lat-pulldown': [require('../../assets/exercises/lat-pulldown-1.webp')],
   'push-up': [require('../../assets/exercises/push-up-1.webp'), require('../../assets/exercises/push-up-2.webp')],
