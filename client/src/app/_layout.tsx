@@ -1,10 +1,15 @@
+import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StoreProvider, useStore } from '@/lib/store';
-import { color } from '@/lib/theme';
+import { color, font } from '@/lib/theme';
+import { Poppins_400Regular } from '@expo-google-fonts/poppins/400Regular';
+import { Poppins_500Medium } from '@expo-google-fonts/poppins/500Medium';
+import { Poppins_600SemiBold } from '@expo-google-fonts/poppins/600SemiBold';
+import { Poppins_700Bold } from '@expo-google-fonts/poppins/700Bold';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -16,6 +21,7 @@ const Screens = () => {
         headerShown: false,
         headerStyle: { backgroundColor: color.background },
         headerTintColor: color.text,
+        headerTitleStyle: { fontFamily: font.semibold, fontSize: 18 },
         headerShadowVisible: false,
         contentStyle: { backgroundColor: color.background }
       }}
@@ -27,7 +33,6 @@ const Screens = () => {
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="workout" options={{ gestureEnabled: false }} />
         <Stack.Screen name="done" />
-        <Stack.Screen name="choose" options={{ headerShown: true, title: t.otherWorkout }} />
         <Stack.Screen name="plan" options={{ headerShown: true, title: t.myPlan }} />
         <Stack.Screen name="membership" options={{ headerShown: true, title: t.membership }} />
       </Stack.Protected>
@@ -36,14 +41,21 @@ const Screens = () => {
 };
 
 export default function RootLayout() {
-  const onReady = useCallback(() => {
-    SplashScreen.hideAsync();
-  }, []);
+  const [dataReady, setDataReady] = useState(false);
+  const [fontsLoaded, fontError] = useFonts({ Poppins_400Regular, Poppins_500Medium, Poppins_600SemiBold, Poppins_700Bold });
+  const onReady = useCallback(() => setDataReady(true), []);
+  // Without the font the phone's own font is used, so an error must not keep the app closed.
+  const fontsReady = fontsLoaded || fontError !== null;
+
+  useEffect(() => {
+    if (dataReady && fontsReady) SplashScreen.hideAsync();
+  }, [dataReady, fontsReady]);
+
   return (
     <SafeAreaProvider>
       <StatusBar style="light" />
       <StoreProvider onReady={onReady}>
-        <Screens />
+        {fontsReady && <Screens />}
       </StoreProvider>
     </SafeAreaProvider>
   );
