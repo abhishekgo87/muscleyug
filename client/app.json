@@ -7,11 +7,11 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
-    "backgroundColor": "#11161C",
+    "backgroundColor": "#000000",
     "android": {
       "package": "com.muscleyug.app",
       "adaptiveIcon": {
-        "backgroundColor": "#11161C",
+        "backgroundColor": "#DB343B",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
@@ -30,14 +30,14 @@
         "expo-splash-screen",
         {
           "image": "./assets/splash-icon.png",
-          "backgroundColor": "#11161C",
+          "backgroundColor": "#000000",
           "imageWidth": 160
         }
       ],
       [
         "expo-notifications",
         {
-          "color": "#FFB020"
+          "color": "#DB343B"
         }
       ],
       "expo-secure-store",
