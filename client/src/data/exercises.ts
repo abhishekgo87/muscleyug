@@ -76,5 +76,12 @@ export const EXERCISES: Record<string, Exercise> = {
   'sled-push': timed('Sled Push', 'Lean forward, arms firm, push with short fast steps.', 'आगे झुकें, हाथ मज़बूत, छोटे तेज़ कदमों से धक्का दें।', 'incline-walk'),
   'farmers-carry': lift("Farmer's Carry", 'Carry a weight in each hand. Walk tall. Count your steps.', 'दोनों हाथों में वज़न लेकर सीधे चलें। कदम गिनें।'),
   'sandbag-lunge': lift('Sandbag Lunge', 'Weight on your shoulders. Lunge forward. Count both legs together.', 'कंधों पर वज़न रखकर आगे लंज करें। दोनों पैर मिलाकर गिनें।', 'lunge'),
-  'wall-ball': lift('Wall Ball', 'Squat with a ball, stand up and throw it high on the wall.', 'बॉल लेकर बैठें, खड़े होते हुए दीवार पर ऊपर फेंकें।', 'goblet-squat')
+  'wall-ball': lift('Wall Ball', 'Squat with a ball, stand up and throw it high on the wall.', 'बॉल लेकर बैठें, खड़े होते हुए दीवार पर ऊपर फेंकें।', 'goblet-squat'),
+  // Cardio
+  'easy-run': timed('Easy Run', 'Slow enough to talk. Walk whenever you need to.', 'इतना धीरे कि बात कर सकें। ज़रूरत हो तो चल लें।', 'brisk-walk'),
+  'fast-run': timed('Fast Run', 'Run fast but in control, then use the rest time to walk.', 'तेज़ लेकिन काबू में दौड़ें, फिर आराम के समय में चलें।', 'incline-walk'),
+  'brisk-walk': timed('Brisk Walk', 'Walk fast enough that you breathe harder.', 'इतना तेज़ चलें कि सांस थोड़ी तेज़ हो।'),
+  'incline-walk': timed('Incline Walk', 'Walk uphill or on an inclined treadmill.', 'चढ़ाई पर या झुके हुए ट्रेडमिल पर चलें।', 'brisk-walk'),
+  rowing: timed('Rowing Machine', 'Push with your legs first, then pull with your arms.', 'पहले पैरों से धक्का दें, फिर हाथों से खींचें।', 'brisk-walk'),
+  'ski-erg': timed('SkiErg', 'Pull both handles down using your stomach and arms.', 'पेट और हाथों की ताकत से दोनों हैंडल नीचे खींचें।', 'march')
 };
