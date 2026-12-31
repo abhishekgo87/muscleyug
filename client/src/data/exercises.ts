@@ -71,5 +71,10 @@ export const EXERCISES: Record<string, Exercise> = {
   'step-up': body('Step-up', 'Step onto a box or stair and come down. Count both legs together.', 'बॉक्स या सीढ़ी पर चढ़ें और उतरें। दोनों पैर मिलाकर गिनें।'),
   'kettlebell-swing': lift('Kettlebell Swing', 'Push your hips forward to swing the weight to chest height. Back straight.', 'कूल्हे आगे धकेलकर वज़न छाती तक झुलाएं। पीठ सीधी रखें।', 'glute-bridge'),
   'burpee-broad-jump': body('Burpee Broad Jump', 'Do a burpee, then jump forward. Land softly.', 'बर्पी करें, फिर आगे कूदें। हल्के से उतरें।', 'step-back-burpee'),
-  'step-back-burpee': body('Step-back Burpee', 'Hands down, step your feet back and in, stand up. No jumping.', 'हाथ नीचे रखें, पैर एक-एक कर पीछे और आगे लाएं, खड़े हों। कूदना नहीं है।')
+  'step-back-burpee': body('Step-back Burpee', 'Hands down, step your feet back and in, stand up. No jumping.', 'हाथ नीचे रखें, पैर एक-एक कर पीछे और आगे लाएं, खड़े हों। कूदना नहीं है।'),
+  // Hybrid: circuit
+  'sled-push': timed('Sled Push', 'Lean forward, arms firm, push with short fast steps.', 'आगे झुकें, हाथ मज़बूत, छोटे तेज़ कदमों से धक्का दें।', 'incline-walk'),
+  'farmers-carry': lift("Farmer's Carry", 'Carry a weight in each hand. Walk tall. Count your steps.', 'दोनों हाथों में वज़न लेकर सीधे चलें। कदम गिनें।'),
+  'sandbag-lunge': lift('Sandbag Lunge', 'Weight on your shoulders. Lunge forward. Count both legs together.', 'कंधों पर वज़न रखकर आगे लंज करें। दोनों पैर मिलाकर गिनें।', 'lunge'),
+  'wall-ball': lift('Wall Ball', 'Squat with a ball, stand up and throw it high on the wall.', 'बॉल लेकर बैठें, खड़े होते हुए दीवार पर ऊपर फेंकें।', 'goblet-squat')
 };
