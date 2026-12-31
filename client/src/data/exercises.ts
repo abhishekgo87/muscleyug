@@ -50,6 +50,7 @@ export const EXERCISES: Record<string, Exercise> = {
   'knee-push-up': body('Knee Push-up', 'A push-up with your knees on the floor.', 'घुटने ज़मीन पर रखकर पुश-अप करें।', 'incline-push-up'),
   'incline-push-up': body('Wall or Table Push-up', 'Hands on a wall or a steady table. Lean in and push away.', 'हाथ दीवार या मज़बूत मेज़ पर। पास जाएं, फिर धक्का दें।'),
   'pike-push-up': body('Pike Push-up', 'Hips high like a triangle. Lower your head towards the floor, push up.', 'कूल्हे ऊपर, त्रिकोण जैसा शरीर। सिर ज़मीन की ओर लाएं, ऊपर धक्का दें।', 'knee-push-up'),
+  'close-push-up': body('Close-hand Push-up', 'A push-up with your hands close together under your chest, elbows near your body. Stop if your wrists hurt.', 'दोनों हाथ छाती के नीचे पास-पास रखें, कोहनी शरीर के पास, फिर पुश-अप करें। कलाई में दर्द हो तो रुक जाएं।', 'knee-push-up'),
   'bag-row': body('Backpack Row', 'Fill a bag with books. Lean forward, back flat. Pull the bag to your stomach, lower slowly.', 'बैग में किताबें भरें। आगे झुकें, पीठ सीधी रखें। बैग पेट तक खींचें, धीरे नीचे लाएं।', 'bird-dog'),
   lunge: body('Lunge', 'Step forward and lower your back knee. Count both legs together.', 'आगे कदम रखें और पीछे का घुटना नीचे लाएं। दोनों पैर मिलाकर गिनें।', 'chair-squat'),
   'glute-bridge': body('Glute Bridge', 'Lie on your back, knees bent. Lift your hips and squeeze.', 'पीठ के बल लेटें, घुटने मुड़े। कूल्हे ऊपर उठाएं और कसें।'),

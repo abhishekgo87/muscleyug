@@ -10,7 +10,7 @@ export const AREAS = {
   ],
   push: [
     'bench-press', 'dumbbell-press', 'chest-press-machine', 'incline-press', 'chest-fly',
-    'push-up', 'knee-push-up', 'incline-push-up'
+    'push-up', 'knee-push-up', 'incline-push-up', 'close-push-up'
   ],
   shoulders: ['shoulder-press', 'shoulder-press-machine', 'lateral-raise', 'pike-push-up'],
   pull: ['pull-up', 'lat-pulldown', 'barbell-row', 'seated-row', 'face-pull', 'bag-row'],
