@@ -1,7 +1,9 @@
 import { ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextProps, View, ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { color, radius, space } from '@/lib/theme';
+import { IconName } from '@/data/icons';
+import { color, font, radius, space } from '@/lib/theme';
+import { IconCircle } from './Icon';
 
 type Kind = 'title' | 'heading' | 'body' | 'muted';
 
@@ -56,8 +58,8 @@ export const Button = ({ label, onPress, kind = 'main', disabled = false }: Butt
       style={[
         styles.buttonText,
         kind === 'main' && { color: color.onAccent },
-        kind === 'link' && { color: color.accent },
-        kind === 'danger' && { color: color.danger }
+        kind === 'link' && { color: color.accentText },
+        kind === 'danger' && { color: color.accentText }
       ]}
     >
       {label}
@@ -65,8 +67,9 @@ export const Button = ({ label, onPress, kind = 'main', disabled = false }: Butt
   </Pressable>
 );
 
-export const Choice = ({ label, hint, selected, onPress }: {
+export const Choice = ({ label, hint, icon, selected, onPress }: {
   label: string;
+  icon?: IconName;
   hint?: string;
   selected: boolean;
   onPress: () => void;
@@ -75,10 +78,13 @@ export const Choice = ({ label, hint, selected, onPress }: {
     accessibilityRole="radio"
     aria-checked={selected}
     onPress={onPress}
-    style={[styles.choice, hint === undefined && styles.chip, selected && styles.choiceOn]}
+    style={[styles.choice, hint === undefined && styles.chip, selected && (hint === undefined ? styles.chipOn : styles.choiceOn)]}
   >
-    <Txt style={[styles.buttonText, selected && { color: color.accent }]}>{label}</Txt>
-    {hint !== undefined && <Txt kind="muted">{hint}</Txt>}
+    {icon && <IconCircle name={icon} size={56} />}
+    <View style={hint !== undefined && styles.choiceText}>
+      <Txt style={styles.choiceLabel}>{label}</Txt>
+      {hint !== undefined && <Txt kind="muted">{hint}</Txt>}
+    </View>
   </Pressable>
 );
 
@@ -88,14 +94,14 @@ const styles = StyleSheet.create({
   card: { backgroundColor: color.surface, borderRadius: radius, padding: space.m, gap: space.s },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.s },
   // Devanagari needs taller lines than Latin or its upper marks are cut off.
-  body: { color: color.text, fontSize: 16, lineHeight: 25 },
-  title: { fontSize: 27, lineHeight: 40, fontWeight: '700' },
-  heading: { fontSize: 19, lineHeight: 29, fontWeight: '700' },
-  muted: { fontSize: 15, lineHeight: 23, color: color.muted },
-  button: { minHeight: 52, borderRadius: radius, paddingHorizontal: space.m, alignItems: 'center', justifyContent: 'center' },
+  body: { color: color.text, fontFamily: font.regular, fontSize: 15, lineHeight: 25 },
+  title: { fontFamily: font.bold, fontSize: 26, lineHeight: 40 },
+  heading: { fontFamily: font.semibold, fontSize: 18, lineHeight: 29 },
+  muted: { fontSize: 14, lineHeight: 23, color: color.muted },
+  button: { minHeight: 54, borderRadius: radius, paddingHorizontal: space.m, alignItems: 'center', justifyContent: 'center' },
   buttonMain: { backgroundColor: color.accent },
   buttonSoft: { backgroundColor: color.raised },
-  buttonText: { fontSize: 17, fontWeight: '600', textAlign: 'center' },
+  buttonText: { fontFamily: font.semibold, fontSize: 16, textAlign: 'center' },
   dim: { opacity: 0.6 },
   choice: {
     backgroundColor: color.surface,
@@ -103,8 +109,13 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: color.surface,
     padding: space.m,
-    alignItems: 'flex-start'
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14
   },
-  chip: { minHeight: 48, paddingVertical: 9, backgroundColor: color.raised, borderColor: color.raised, alignItems: 'center', justifyContent: 'center' },
-  choiceOn: { borderColor: color.accent }
+  chip: { minHeight: 48, borderRadius: 24, paddingVertical: 9, backgroundColor: color.raised, borderColor: color.raised, alignItems: 'center', justifyContent: 'center' },
+  chipOn: { backgroundColor: color.accent, borderColor: color.accent },
+  choiceOn: { borderColor: color.accentText },
+  choiceText: { flex: 1 },
+  choiceLabel: { fontFamily: font.semibold, fontSize: 16 }
 });
