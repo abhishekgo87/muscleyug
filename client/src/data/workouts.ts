@@ -34,5 +34,27 @@ export const WORKOUTS: Record<string, Workout> = {
   ]),
   'physique-upper': workout('physique', 'Upper Body', 'ऊपरी शरीर', 75, [
     ['incline-press', 3, 10], ['seated-row', 3, 10], ['dumbbell-press', 3, 12], ['lat-pulldown', 3, 12], ['lateral-raise', 3, 15]
+  ]),
+  // Gym: a few big lifts, 5-8 reps
+  'gym-full-a': workout('gym', 'Full Body A', 'पूरा शरीर A', 120, [
+    ['back-squat', 3, 6], ['bench-press', 3, 6], ['barbell-row', 3, 8], ['plank', 3, 30]
+  ]),
+  'gym-full-b': workout('gym', 'Full Body B', 'पूरा शरीर B', 120, [
+    ['deadlift', 3, 5], ['shoulder-press', 3, 8], ['lat-pulldown', 3, 8], ['leg-raise', 3, 10]
+  ]),
+  'gym-full-c': workout('gym', 'Full Body C', 'पूरा शरीर C', 120, [
+    ['leg-press', 3, 8], ['dumbbell-press', 3, 8], ['seated-row', 3, 8], ['farmers-carry', 3, 40]
+  ]),
+  'gym-upper-a': workout('gym', 'Upper Body A', 'ऊपरी शरीर A', 120, [
+    ['bench-press', 4, 6], ['barbell-row', 4, 6], ['shoulder-press', 3, 8], ['biceps-curl', 2, 10]
+  ]),
+  'gym-lower-a': workout('gym', 'Legs A', 'पैर A', 120, [
+    ['back-squat', 4, 6], ['romanian-deadlift', 3, 8], ['calf-raise', 3, 12], ['plank', 3, 30]
+  ]),
+  'gym-upper-b': workout('gym', 'Upper Body B', 'ऊपरी शरीर B', 120, [
+    ['pull-up', 3, 6], ['incline-press', 3, 8], ['seated-row', 3, 8], ['triceps-pushdown', 2, 10]
+  ]),
+  'gym-lower-b': workout('gym', 'Legs B', 'पैर B', 120, [
+    ['deadlift', 3, 5], ['leg-press', 3, 8], ['leg-curl', 3, 10], ['leg-raise', 3, 10]
   ])
 };
