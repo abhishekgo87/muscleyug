@@ -1,0 +1,69 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { EXERCISES } from '../src/data/exercises';
+import { PLANS, WORKOUTS } from '../src/data/workouts';
+
+const JUMPS = ['jump-squat', 'box-jump', 'burpee-broad-jump'];
+const GYM_ONLY = ['goblet-squat', 'step-up', 'brisk-walk', 'incline-walk'];
+
+test('every exercise has both languages and an easier option that exists', () => {
+  for (const [id, exercise] of Object.entries(EXERCISES)) {
+    assert.ok(exercise.how.en && exercise.how.hi, id);
+    assert.match(id, /^[a-z0-9-]{1,60}$/, 'the server accepts only this form');
+    if (exercise.easier) assert.ok(EXERCISES[exercise.easier], `${id} -> ${exercise.easier}`);
+  }
+});
+
+test('"I can\'t do this" always ends, never loops', () => {
+  for (const id of Object.keys(EXERCISES)) {
+    const seen = new Set<string>();
+    for (let next: string | undefined = id; next; next = EXERCISES[next]!.easier) {
+      assert.ok(!seen.has(next), `${id} loops at ${next}`);
+      seen.add(next);
+    }
+  }
+});
+
+test('jumps always have an easier option without jumping', () => {
+  for (const id of JUMPS) assert.ok(EXERCISES[id]!.easier && !JUMPS.includes(EXERCISES[id]!.easier!), id);
+});
+
+test('workouts use known exercises and plans use workouts of their own type', () => {
+  for (const [id, workout] of Object.entries(WORKOUTS)) {
+    assert.ok(workout.title.en && workout.title.hi && workout.items.length, id);
+    for (const item of workout.items) assert.ok(EXERCISES[item.exerciseId], `${id}: ${item.exerciseId}`);
+  }
+  for (const [goal, plans] of Object.entries(PLANS)) {
+    for (const [days, week] of Object.entries(plans)) {
+      assert.equal(week.length, 7);
+      const used = week.filter((w) => w !== null);
+      for (const id of used) assert.equal(WORKOUTS[id]?.goal, goal, id);
+      const counted = goal === 'hybrid' ? used.filter((id) => !/run|intervals/.test(id)) : used;
+      assert.equal(counted.length, Number(days), `${goal} ${days}`);
+    }
+  }
+});
+
+test('every workout starts gently', () => {
+  for (const [id, workout] of Object.entries(WORKOUTS)) {
+    assert.ok(['march', 'easy-run', 'rowing'].includes(workout.items[0]!.exerciseId), id);
+  }
+});
+
+test('home workouts and their easier options need no equipment', () => {
+  for (const workout of Object.values(WORKOUTS).filter((w) => w.goal === 'home')) {
+    for (const item of workout.items) {
+      for (let id: string | undefined = item.exerciseId; id; id = EXERCISES[id]!.easier) {
+        assert.ok(!EXERCISES[id]!.weighted && !GYM_ONLY.includes(id), id);
+      }
+    }
+  }
+});
+
+test('jump days, including the circuit a user may pick instead of intervals, are 48 hours apart', () => {
+  const hasJumps = (id: string | null) =>
+    id !== null && (id === 'hybrid-intervals' || WORKOUTS[id]!.items.some((i) => JUMPS.includes(i.exerciseId)));
+  for (const week of Object.values(PLANS.hybrid)) {
+    week.forEach((id, day) => assert.ok(!(hasJumps(id) && hasJumps(week[(day + 1) % 7]!)), `day ${day}`));
+  }
+});
