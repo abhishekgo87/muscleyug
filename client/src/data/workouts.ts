@@ -91,3 +91,48 @@ export const WORKOUTS: Record<string, Workout> = {
     ['rowing', 1, 4 * MIN], ['sled-push', 3, 30], ['burpee-broad-jump', 3, 8], ['farmers-carry', 3, 60], ['sandbag-lunge', 3, 12], ['wall-ball', 3, 12]
   ])
 };
+
+type Week = readonly (string | null)[];
+
+const spread: Record<number, readonly number[]> = {
+  2: [0, 3],
+  3: [0, 2, 4],
+  4: [0, 1, 3, 4],
+  5: [0, 1, 2, 4, 5],
+  6: [0, 1, 2, 3, 4, 5]
+};
+
+const week = (...workoutIds: string[]): Week => {
+  const days: (string | null)[] = Array(7).fill(null);
+  spread[workoutIds.length]!.forEach((day, i) => (days[day] = workoutIds[i]!));
+  return days;
+};
+
+/** Monday first. The key is the number of days the user picked. */
+export const PLANS: Record<Goal, Record<number, Week>> = {
+  physique: {
+    3: week('physique-push', 'physique-pull', 'physique-legs'),
+    4: week('physique-push', 'physique-pull', 'physique-legs', 'physique-arms'),
+    5: week('physique-push', 'physique-pull', 'physique-legs', 'physique-upper', 'physique-legs'),
+    6: week('physique-push', 'physique-pull', 'physique-legs', 'physique-push', 'physique-pull', 'physique-legs')
+  },
+  gym: {
+    2: week('gym-full-a', 'gym-full-b'),
+    3: week('gym-full-a', 'gym-full-b', 'gym-full-c'),
+    4: week('gym-upper-a', 'gym-lower-a', 'gym-upper-b', 'gym-lower-b')
+  },
+  home: {
+    3: week('home-legs', 'home-upper', 'home-core'),
+    4: week('home-legs', 'home-upper', 'home-core', 'home-legs'),
+    5: week('home-legs', 'home-upper', 'home-core', 'home-legs', 'home-upper'),
+    6: week('home-legs', 'home-upper', 'home-core', 'home-legs', 'home-upper', 'home-core')
+  },
+  // Jumps need about 48 hours between them, so hybrid-power is never the day before Saturday.
+  hybrid: {
+    2: ['hybrid-full', 'hybrid-easy-run', null, 'hybrid-power', null, 'hybrid-intervals', null],
+    3: ['hybrid-legs', 'hybrid-easy-run', 'hybrid-power', null, 'hybrid-upper', 'hybrid-intervals', null],
+    4: ['hybrid-legs', 'hybrid-upper', 'hybrid-easy-run', 'hybrid-power', 'hybrid-upper', 'hybrid-intervals', null]
+  }
+};
+
+export const daysFor = (goal: Goal): number[] => Object.keys(PLANS[goal]).map(Number);
