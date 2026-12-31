@@ -10,7 +10,9 @@ import { LOGIN_AVAILABLE } from '@/lib/config';
 import { tell } from '@/lib/confirm';
 import { toDay } from '@/lib/dates';
 import { useStore } from '@/lib/store';
-import { color, radius, space } from '@/lib/theme';
+import { workoutIcon } from '@/data/areas';
+import { Icon } from '@/components/Icon';
+import { color, font, radius, space } from '@/lib/theme';
 import { streak } from '@/lib/training';
 
 export default function Done() {
@@ -38,6 +40,7 @@ export default function Done() {
   return (
     <Screen>
       <View ref={card} collapsable={false} style={styles.card}>
+        <Icon name={log && WORKOUTS[log.workoutId] ? workoutIcon(WORKOUTS[log.workoutId]!) : 'flame'} size={96} />
         <Txt kind="muted">{t.wellDone}</Txt>
         <Txt style={styles.name}>{log && WORKOUTS[log.workoutId]?.title[state.language]}</Txt>
         <View style={styles.numbers}>
@@ -48,7 +51,7 @@ export default function Done() {
             </View>
           ))}
         </View>
-        <Txt kind="heading" style={{ color: color.accent }}>MuscleYug</Txt>
+        <Txt kind="heading" style={{ color: color.accentText }}>MuscleYug</Txt>
       </View>
       {Platform.OS !== 'web' && <Button label={t.share} onPress={share} />}
       {LOGIN_AVAILABLE && !state.user && (
@@ -64,7 +67,7 @@ export default function Done() {
 
 const styles = StyleSheet.create({
   card: { backgroundColor: color.surface, borderRadius: radius, padding: space.l, gap: space.l },
-  name: { fontSize: 34, lineHeight: 50, fontWeight: '800' },
+  name: { fontFamily: font.bold, fontSize: 32, lineHeight: 50 },
   numbers: { flexDirection: 'row', gap: space.l },
-  value: { fontSize: 38, lineHeight: 48, fontWeight: '800', color: color.done }
+  value: { fontFamily: font.bold, fontSize: 36, lineHeight: 48, color: color.done }
 });

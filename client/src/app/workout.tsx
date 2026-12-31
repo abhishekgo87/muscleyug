@@ -4,6 +4,8 @@ import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { BackHandler, Pressable, StyleSheet, TextInput, Vibration, View } from 'react-native';
 import { Button, Card, Row, Screen, Txt } from '@/components/ui';
+import { IconCircle } from '@/components/Icon';
+import { exerciseIcon } from '@/data/areas';
 import { EXERCISES } from '@/data/exercises';
 import { LoggedSet } from '@/data/types';
 import { WORKOUTS } from '@/data/workouts';
@@ -11,7 +13,7 @@ import { confirm } from '@/lib/confirm';
 import { askPermission, setTimerAlert } from '@/lib/reminders';
 import { ActiveWorkout, finishWorkout, recordSet, settleTimer, Timer } from '@/lib/state';
 import { useStore } from '@/lib/store';
-import { color, radius, space } from '@/lib/theme';
+import { color, font, radius, space } from '@/lib/theme';
 import { applySwaps, lastSet, plannedReps } from '@/lib/training';
 import { showTime, useNow } from '@/lib/useNow';
 
@@ -213,10 +215,11 @@ export default function WorkoutScreen() {
         })}
       </View>
 
-      <View>
-        <Txt kind="title">{exercise.name}</Txt>
-        <Txt>{exercise.how[language]}</Txt>
+      <View style={styles.title}>
+        <IconCircle name={exerciseIcon(exerciseId)} size={72} />
+        <Txt kind="title" style={styles.name}>{exercise.name}</Txt>
       </View>
+      <Txt>{exercise.how[language]}</Txt>
 
       <Card>
         <View style={styles.steppers}>
@@ -290,16 +293,18 @@ export default function WorkoutScreen() {
 const styles = StyleSheet.create({
   bar: { flexDirection: 'row', gap: 4 },
   barPart: { flex: 1, height: 6, borderRadius: 3, backgroundColor: color.raised },
-  barNow: { backgroundColor: color.accent },
+  title: { flexDirection: 'row', alignItems: 'center', gap: 14 },
+  name: { flex: 1, fontSize: 23, lineHeight: 34 },
+  barNow: { backgroundColor: color.accentText },
   barDone: { backgroundColor: color.done },
   steppers: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s },
   stepper: { flexGrow: 1, flexBasis: 180 },
   step: { width: 48, height: 48, borderRadius: radius, backgroundColor: color.raised, alignItems: 'center', justifyContent: 'center' },
-  input: { flex: 1, minWidth: 0, minHeight: 48, padding: 0, color: color.text, fontSize: 19, fontWeight: '700', textAlign: 'center' },
+  input: { flex: 1, minWidth: 0, minHeight: 48, padding: 0, color: color.text, fontFamily: font.semibold, fontSize: 19, textAlign: 'center' },
   sets: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   set: { width: 64, height: 64, borderRadius: 32, borderWidth: 2, borderColor: color.muted, alignItems: 'center', justifyContent: 'center' },
   setDone: { backgroundColor: color.done, borderColor: color.done },
-  setRunning: { borderColor: color.accent },
-  clock: { fontSize: 52, lineHeight: 64, fontWeight: '700', textAlign: 'center', fontVariant: ['tabular-nums'] },
+  setRunning: { borderColor: color.accentText },
+  clock: { fontFamily: font.bold, fontSize: 50, lineHeight: 66, textAlign: 'center', fontVariant: ['tabular-nums'] },
   bottom: { marginTop: 'auto', gap: space.s }
 });
