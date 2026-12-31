@@ -5,6 +5,7 @@ import { Icon, IconCircle } from '@/components/Icon';
 import { Ring } from '@/components/Ring';
 import { HeroCard, Screen, Txt } from '@/components/ui';
 import { useStartWorkout } from '@/components/useStartWorkout';
+import { WeekPlan } from '@/components/WeekPlan';
 import { workoutIcon } from '@/data/areas';
 import { Goal, Workout } from '@/data/types';
 import { WORKOUTS } from '@/data/workouts';
@@ -84,6 +85,8 @@ export default function Workouts() {
           </View>
         </View>
       </HeroCard>
+
+      <WeekPlan key={goal} goal={goal} />
 
       {bodyParts.length > 0 && <Txt kind="heading">{t.byBodyPart}</Txt>}
       {bodyParts.map(row)}
