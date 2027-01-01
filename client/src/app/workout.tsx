@@ -4,8 +4,7 @@ import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { BackHandler, Pressable, StyleSheet, TextInput, Vibration, View } from 'react-native';
 import { Button, Card, Row, Screen, Txt } from '@/components/ui';
-import { IconCircle } from '@/components/Icon';
-import { exerciseIcon } from '@/data/areas';
+import { ExercisePicture } from '@/components/ExercisePicture';
 import { EXERCISES } from '@/data/exercises';
 import { LoggedSet } from '@/data/types';
 import { WORKOUTS } from '@/data/workouts';
@@ -215,11 +214,9 @@ export default function WorkoutScreen() {
         })}
       </View>
 
-      <View style={styles.title}>
-        <IconCircle name={exerciseIcon(exerciseId)} size={58} />
-        <Txt kind="title" style={styles.name}>{exercise.name}</Txt>
-      </View>
-      <Txt>{exercise.how[language]}</Txt>
+      <Txt kind="title" style={styles.name}>{exercise.name}</Txt>
+      <ExercisePicture key={exerciseId} id={exerciseId} label={exercise.name} />
+      <Txt style={styles.how}>{exercise.how[language]}</Txt>
 
       <Card>
         <View style={styles.steppers}>
@@ -293,8 +290,8 @@ export default function WorkoutScreen() {
 const styles = StyleSheet.create({
   bar: { flexDirection: 'row', gap: 4 },
   barPart: { flex: 1, height: 6, borderRadius: 3, backgroundColor: color.raised },
-  title: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  name: { flex: 1, fontSize: 20, lineHeight: 31 },
+  name: { fontSize: 20, lineHeight: 31, marginBottom: -space.s },
+  how: { color: color.heroText },
   barNow: { backgroundColor: color.accentText },
   barDone: { backgroundColor: color.done },
   steppers: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s },
