@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { AREAS, workoutIcon } from '../src/data/areas';
 import { EXERCISES } from '../src/data/exercises';
@@ -95,5 +96,17 @@ test('jump days, including the circuit a user may pick instead of intervals, are
     id !== null && (id === 'hybrid-intervals' || WORKOUTS[id]!.items.some((i) => JUMPS.includes(i.exerciseId)));
   for (const week of Object.values(PLANS.hybrid)) {
     week.forEach((id, day) => assert.ok(!(hasJumps(id) && hasJumps(week[(day + 1) % 7]!)), `day ${day}`));
+  }
+});
+
+test('every exercise has its picture, and no picture is left over', () => {
+  const listed = readFileSync('src/data/pictures.ts', 'utf8');
+  const files = readdirSync('assets/exercises');
+  for (const id of Object.keys(EXERCISES)) {
+    for (const kind of ['small', '1']) assert.ok(files.includes(`${id}-${kind}.webp`), `${id} ${kind}`);
+  }
+  for (const file of files) {
+    assert.ok(EXERCISES[file.replace(/-(small|\d)\.webp$/, '')], file);
+    assert.ok(listed.includes(`exercises/${file}'`), file);
   }
 });

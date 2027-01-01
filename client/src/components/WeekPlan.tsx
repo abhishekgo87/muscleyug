@@ -9,6 +9,7 @@ import { useStore } from '@/lib/store';
 import { color, font, space } from '@/lib/theme';
 import { applySwaps, logDay, plannedReps, plannedWorkout, weekDays, workoutMinutes } from '@/lib/training';
 import { useTodaysWorkout } from '@/lib/useTodaysWorkout';
+import { ExerciseThumb } from './ExercisePicture';
 import { Button, Card, Row, Txt } from './ui';
 import { useStartWorkout } from './useStartWorkout';
 
@@ -91,6 +92,7 @@ const Exercises = ({ workout }: { workout: Workout }) => {
         const amount = unit === 'seconds' ? showSeconds(reps, t) : unit === 'steps' ? t.stepCount(reps) : String(reps);
         return (
           <Row key={i}>
+            <ExerciseThumb id={id} width={60} />
             <Txt style={[styles.grow, styles.exercise]}>{name}</Txt>
             <Txt style={styles.exercise}>{item.sets > 1 ? `${item.sets} × ${amount}` : amount}</Txt>
           </Row>
